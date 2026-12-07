@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engine v0 · 1 Ideas</title>
+  <meta name="description" content="Engine v0 prototype: ad test ideas written as hypotheses, scored on evidence and novelty, with links to the ads behind them.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..600;1,9..144,500..600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="engine.css">
+</head>
+<body>
+  <a class="skip" href="#list">Skip to the backlog</a>
+
+  <!-- topbar -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brandmark" href="./">Engine v0</a>
+      <nav class="stage-nav" aria-label="Engine pages">
+        <a href="measure.html" class="explained"><span class="sn" aria-hidden="true">0</span><span class="visually-hidden">Stage 0: </span>Measure</a>
+        <a href="ideas.html" aria-current="page"><span class="sn" aria-hidden="true">1</span><span class="visually-hidden">Stage 1: </span>Ideas</a>
+        <a href="make.html" class="explained"><span class="sn" aria-hidden="true">2</span><span class="visually-hidden">Stage 2: </span>Make</a>
+        <a href="compliance.html"><span class="sn" aria-hidden="true">3</span><span class="visually-hidden">Stage 3: </span>Compliance</a>
+        <a href="launch.html"><span class="sn" aria-hidden="true">4</span><span class="visually-hidden">Stage 4: </span>Launch</a>
+        <a href="judge.html"><span class="sn" aria-hidden="true">5</span><span class="visually-hidden">Stage 5: </span>Judge</a>
+        <a href="scale.html"><span class="sn" aria-hidden="true">6</span><span class="visually-hidden">Stage 6: </span>Scale or kill</a>
+        <a href="learn.html"><span class="sn" aria-hidden="true">7</span><span class="visually-hidden">Stage 7: </span>Learn</a>
+        <a href="example.html" class="ex-link">One example</a>
+      </nav>
+      <a class="out-link" href="../">Ad Teardown &rarr;</a>
+    </div>
+  </header>
+  <!-- /topbar -->
+
+  <main>
+    <section class="page-head wrap">
+      <!-- stagehead -->
+      <p class="crumbs"><a href="./">&larr; All stages</a></p>
+      <p class="stage-tag"><span class="sn" aria-hidden="true">1</span>Stage 1 &middot; Ideas <span class="st">Built</span></p>
+      <!-- /stagehead -->
+      <h1>What to test next</h1>
+      <p class="lede">Every idea is written as a hypothesis ("For [persona], [angle] will beat our control because [evidence]"), scored, and linked to the real ads behind it. Ideas PolicyMe already runs are marked, so the team spends tests on what's new.</p>
+      <p class="note" id="key"></p>
+    </section>
+
+    <section class="wrap section" style="padding-top:40px" aria-labelledby="src-h">
+      <h2 id="src-h">Where the ideas come from</h2>
+      <div class="split">
+        <div class="panel">
+          <h3>Inside-out ideas (A–E) <span class="pill inside_out" style="vertical-align:3px">Inside-out</span></h3>
+          <p style="margin:0;color:var(--ink-2)">Drafted from PolicyMe's own ads and products, then checked against its 90 live ads. Each card names its source. Some are already running, so their novelty scores are low.</p>
+        </div>
+        <div class="panel">
+          <h3>Outside-in ideas (F–H) <span class="pill outside_in" style="vertical-align:3px">Outside-in</span></h3>
+          <p style="margin:0;color:var(--ink-2)">Found by comparing PolicyMe's live ads with competitors'. The comparison tagged 149 ads from PolicyMe, Canada Life and PolicyAdvisor on Nov 15, 2026, then re-checked on Dec 6 against PolicyMe's 90 live ads and the live ads of Dundas Life, PolicyAdvisor and Canada Life (partial). Each one is a gap: something a competitor runs, or no brand runs, that PolicyMe doesn't.</p>
+        </div>
+      </div>
+      <p class="rank-key" style="margin-top:10px">The Nov 15 scan is written up in full in the <a href="../">Ad Teardown</a>. Everything this page relies on is quoted in the evidence under each idea.</p>
+    </section>
+
+    <section class="wrap section" style="padding-top:40px" aria-labelledby="ctrl-h">
+      <h2 id="ctrl-h">The control: what PolicyMe scales now</h2>
+      <div id="control"></div>
+    </section>
+
+    <section class="wrap section" style="padding-top:40px" aria-labelledby="ideas-h">
+      <h2 id="ideas-h">The ideas, highest score first</h2>
+      <p class="section-intro">Each idea sits under the angle it tests. Both of its scores are counted from the ads that already run it, or a version of it; the judgment call is how each ad is marked.</p>
+      <details class="rules" id="rules"><summary>How the scores are counted</summary></details>
+      <p class="section-intro" style="margin-top:14px">Jump to an idea by letter:</p>
+      <nav aria-label="Jump to an idea"><ol class="jump-list" id="jump"></ol></nav>
+      <div id="list"></div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="closed-h">
+      <h2 id="closed-h">Gaps that closed</h2>
+      <p class="section-intro">Gaps flagged earlier that PolicyMe has since started running. They leave the backlog but stay on record.</p>
+      <div id="closed"></div>
+    </section>
+
+    <!-- pager -->
+    <nav class="pager wrap" aria-label="Stages">
+      <a class="prev" href="measure.html"><small>Previous stage</small><span class="p-name"><span class="sn explained" aria-hidden="true">0</span>Measure</span></a>
+      <a class="up" href="./">All stages</a>
+      <a class="next" href="make.html"><small>Next stage</small><span class="p-name"><span class="sn explained" aria-hidden="true">2</span>Make</span></a>
+    </nav>
+    <!-- /pager -->
+  </main>
+
+  <footer class="footer wrap">
+    <p><strong>An independent portfolio project.</strong> Not affiliated with or endorsed by PolicyMe or any brand shown.</p>
+    <p>Ads and ranks come from public Meta Ad Library pages. Ranks are relative and are not results.</p>
+  </footer>
+
+  <script src="engine.js" defer></script>
+  <script src="ideas.js" defer></script>
+</body>
+</html>

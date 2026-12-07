@@ -1,0 +1,38 @@
+{
+  "_about": "Defaults for launch.html (stage 4, dry run). Field names follow Meta's Marketing API. IDs in angle brackets are placeholders; nothing is sent.",
+  "account": {
+    "ad_account_id": "act_<AD_ACCOUNT_ID>",
+    "page_id": "<PAGE_ID>",
+    "pixel_id": "<PIXEL_ID>"
+  },
+  "campaign": {
+    "objective": "OUTCOME_LEADS",
+    "buying_type": "AUCTION",
+    "special_ad_categories": ["FINANCIAL_PRODUCTS_SERVICES"],
+    "special_ad_category_country": ["CA"],
+    "status": "PAUSED"
+  },
+  "ad_set": {
+    "daily_budget_cad": 170,
+    "daily_budget_note": "Per idea: enough for all 6 variants to reach a Gate 2 verdict (15 quotes each at the control's cost per quote) in about a week. See 'How many ideas a month?' on the roadmap.",
+    "billing_event": "IMPRESSIONS",
+    "optimization_goal": "OFFSITE_CONVERSIONS",
+    "destination_type": "WEBSITE",
+    "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
+    "conversion_event": "LEAD",
+    "conversion_event_note": "Assumes the pixel fires Lead on a completed quote.",
+    "targeting": { "geo_locations": { "countries": ["CA"] }, "age_min": 18, "age_max": 65 },
+    "status": "PAUSED"
+  },
+  "ad": {
+    "call_to_action": "GET_QUOTE",
+    "utm": { "utm_source": "meta", "utm_medium": "paid_social" },
+    "status": "PAUSED"
+  },
+  "landing_pages": {
+    "term_life": { "url": "https://www.policyme.com/", "placeholder": true },
+    "critical_illness": { "url": "https://www.policyme.com/critical-illness-insurance", "placeholder": false },
+    "guaranteed_issue_life": { "url": "https://www.policyme.com/guaranteed-issue-life-insurance", "placeholder": false },
+    "health_dental": { "url": "https://www.policyme.com/", "placeholder": true }
+  }
+}

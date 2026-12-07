@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engine v0 · 4 Launch</title>
+  <meta name="description" content="Engine v0 prototype: the exact campaign, ad set and ad settings that would be sent to Meta's Marketing API for a test. Dry run.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..600;1,9..144,500..600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="engine.css">
+</head>
+<body>
+  <a class="skip" href="#payload">Skip to the API calls</a>
+
+  <!-- topbar -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brandmark" href="./">Engine v0</a>
+      <nav class="stage-nav" aria-label="Engine pages">
+        <a href="measure.html" class="explained"><span class="sn" aria-hidden="true">0</span><span class="visually-hidden">Stage 0: </span>Measure</a>
+        <a href="ideas.html"><span class="sn" aria-hidden="true">1</span><span class="visually-hidden">Stage 1: </span>Ideas</a>
+        <a href="make.html" class="explained"><span class="sn" aria-hidden="true">2</span><span class="visually-hidden">Stage 2: </span>Make</a>
+        <a href="compliance.html"><span class="sn" aria-hidden="true">3</span><span class="visually-hidden">Stage 3: </span>Compliance</a>
+        <a href="launch.html" aria-current="page"><span class="sn" aria-hidden="true">4</span><span class="visually-hidden">Stage 4: </span>Launch</a>
+        <a href="judge.html"><span class="sn" aria-hidden="true">5</span><span class="visually-hidden">Stage 5: </span>Judge</a>
+        <a href="scale.html"><span class="sn" aria-hidden="true">6</span><span class="visually-hidden">Stage 6: </span>Scale or kill</a>
+        <a href="learn.html"><span class="sn" aria-hidden="true">7</span><span class="visually-hidden">Stage 7: </span>Learn</a>
+        <a href="example.html" class="ex-link">One example</a>
+      </nav>
+      <a class="out-link" href="../">Ad Teardown &rarr;</a>
+    </div>
+  </header>
+  <!-- /topbar -->
+
+  <div class="sim-banner dry-banner" role="note">
+    <div class="wrap"><strong>DRY RUN: NOTHING IS SENT</strong><span>This page only shows what would be sent to Meta. It has no connection to any ad account.</span></div>
+  </div>
+
+  <main>
+    <section class="page-head wrap">
+      <!-- stagehead -->
+      <p class="crumbs"><a href="./">&larr; All stages</a></p>
+      <p class="stage-tag"><span class="sn" aria-hidden="true">4</span>Stage 4 &middot; Launch <span class="st">Built</span></p>
+      <!-- /stagehead -->
+      <h1>From backlog to a paused test</h1>
+      <p class="lede">Pick a concept and see the exact campaign, ad set and ad the engine would create through Meta's Marketing API: paused, named from its tags, and tracked down to the ad.</p>
+    </section>
+
+    <section class="wrap">
+      <div class="launch-grid">
+        <div class="panel">
+          <label class="field" for="concept">Concept
+            <select id="concept"></select>
+          </label>
+          <label class="field" for="budget">Daily budget (CAD)
+            <input type="number" id="budget" min="1" step="5" inputmode="decimal">
+          </label>
+          <label class="field" for="version">Version
+            <input type="number" id="version" min="1" step="1" inputmode="numeric">
+          </label>
+          <p class="field" style="margin:4px 0 0">Ad name</p>
+          <p class="adname" id="adname"></p>
+          <ul class="checks" id="checks" aria-label="Pre-flight checks"></ul>
+          <p class="rank-key" style="margin-top:14px">Ad name: product_angle_format_persona_concept_version, built from the concept's tags.</p>
+          <div class="send">
+            <button type="button" class="btn" id="send" disabled aria-describedby="send-note">Create paused</button>
+            <p class="rank-key" id="send-note"></p>
+          </div>
+        </div>
+        <div class="panel payload" id="payload" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="why-h">
+      <h2 id="why-h">Why it's built this way</h2>
+      <ul class="plain">
+        <li><strong>Everything starts paused.</strong> A person reviews it in Ads Manager and switches it on; the engine never spends on its own.</li>
+        <li><strong>One ad set per idea, and Meta makes the first cut.</strong> Meta puts most of an ad set's budget on the ads it expects to do best, often within a day or two, so the variants won't get equal spend. The engine treats that as part of Gate 1: a variant Meta won't spend on counts as a Gate 1 fail. Forcing equal spend (one ad set per variant) is possible, but it costs more and slows Meta's learning.</li>
+        <li><strong>Financial products category.</strong> Insurance ads run under Meta's special ad category, which limits targeting. The audience stays broad (Canada, 18 to 65+) and the creative does the targeting.</li>
+        <li><strong>Names carry the tags.</strong> Every ad's name holds its product, angle, format, persona and concept, so a spend export can be grouped by tag with no lookup table.</li>
+        <li><strong>Tracked to the ad.</strong> <code>utm_content={{ad.id}}</code> lets Meta fill in each ad's ID, so quotes and applications in analytics trace back to one ad.</li>
+        <li><strong>Blocked ideas don't ship.</strong> A concept with an unapproved claim stays blocked until Compliance clears it.</li>
+      </ul>
+    </section>
+
+    <!-- pager -->
+    <nav class="pager wrap" aria-label="Stages">
+      <a class="prev" href="compliance.html"><small>Previous stage</small><span class="p-name"><span class="sn" aria-hidden="true">3</span>Compliance</span></a>
+      <a class="up" href="./">All stages</a>
+      <a class="next" href="judge.html"><small>Next stage</small><span class="p-name"><span class="sn" aria-hidden="true">5</span>Judge</span></a>
+    </nav>
+    <!-- /pager -->
+  </main>
+
+  <footer class="footer wrap">
+    <p><strong>An independent portfolio project.</strong> Not affiliated with or endorsed by PolicyMe or any brand shown.</p>
+    <p>Dry run: nothing on this page is sent anywhere.</p>
+  </footer>
+
+  <script src="engine.js" defer></script>
+  <script src="launch.js" defer></script>
+</body>
+</html>

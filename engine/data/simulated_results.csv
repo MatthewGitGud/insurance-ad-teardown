@@ -1,0 +1,13 @@
+ad_id,concept,name,format,spend,impressions,video_3s_plays,link_clicks,completed_quotes,applications,days_running
+1531374255336246,CONTROL,Couples-discount concept,static,8400,400000,,3200,640,51,14
+SIM-A-v1,A,New parents: couples-discount message,static,3000,142000,,1220,190,14,14
+SIM-B-v1,B,One application: life + critical illness,video_talking_head,4900,230000,66700,2140,380,38,14
+SIM-C-v1,C,Real customer: why I switched,video_ugc,1500,68000,21800,560,112,11,9
+SIM-D-v1,D,You probably don't need whole life,video_ugc,1200,60000,8400,300,38,3,7
+SIM-E-v1,E,Work life insurance ends with the job,static,2600,118000,,1360,128,9,14
+SIM-CTRL-H1,CONTROL-ITERATION,Couples-discount concept: new headline H1,static,900,45000,,230,41,3,6
+SIM-CTRL-H2,CONTROL-ITERATION,Couples-discount concept: new headline H2,static,6200,290000,,2380,480,34,14
+SIM-CTRL-F1,CONTROL-ITERATION,Couples-discount concept: new first frame F1,video_animated,700,33000,5000,200,28,2,5
+SIM-CTRL-F2,CONTROL-ITERATION,Couples-discount concept: new first frame F2,video_animated,7200,335000,92500,2700,535,32,14
+SIM-CTRL-F3,CONTROL-ITERATION,Couples-discount concept: new first frame F3,video_animated,5200,240000,74400,2050,410,37,14
+SIM-CTRL-F4,CONTROL-ITERATION,Couples-discount concept: new first frame F4,video_animated,85,4100,1150,31,5,0,2

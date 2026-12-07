@@ -1,0 +1,59 @@
+{
+  "_about": "Words that send ad copy to a human reviewer. A match is not a ban: it means a person checks the context. pattern is a case-insensitive regex. allowed_in_claims lists claim IDs whose approved wording may contain the word; the checker passes the word only when it falls inside that claim's approved wording.",
+  "words": [
+    {
+      "term": "guaranteed",
+      "pattern": "\\bguarantee(d|s)?\\b",
+      "reason": "Promises certain acceptance, price or payout. Only true for specific guaranteed-issue products, and only in the policy's own terms.",
+      "allowed_in_claims": []
+    },
+    {
+      "term": "cheapest",
+      "pattern": "\\bcheapest\\b",
+      "reason": "Absolute price superlative. Needs a current, market-wide comparison that can be shown on request.",
+      "allowed_in_claims": []
+    },
+    {
+      "term": "lowest",
+      "pattern": "\\blowest\\b",
+      "reason": "Same as 'cheapest'. The approved price claims say 'lower', with 'up to' and a comparison point.",
+      "allowed_in_claims": []
+    },
+    {
+      "term": "free",
+      "pattern": "\\bfree\\b",
+      "reason": "Insurance is rarely free. Allowed only inside the approved child-coverage wording.",
+      "allowed_in_claims": ["child-coverage-10k"]
+    },
+    {
+      "term": "approved",
+      "pattern": "\\bapproved\\b",
+      "reason": "Implies approval before underwriting. Acceptance depends on each application.",
+      "allowed_in_claims": []
+    },
+    {
+      "term": "instant approval",
+      "pattern": "\\binstant(ly)?\\s+approv\\w*|\\bapprov\\w*\\s+instantly\\b",
+      "reason": "Speed varies by applicant. PolicyMe's own ads frame it as a share of customers, not a promise.",
+      "allowed_in_claims": []
+    },
+    {
+      "term": "no medical",
+      "pattern": "\\bno[-\\s]medical\\b",
+      "reason": "Most applicants skip the exam, not all. PolicyMe's own post text says 'Most do not require a medical exam'.",
+      "allowed_in_claims": []
+    },
+    {
+      "term": "no questions",
+      "pattern": "\\bno\\s+(health\\s+)?questions\\b",
+      "reason": "Term life and critical illness are underwritten with health questions. Only true for specific guaranteed-issue plans.",
+      "allowed_in_claims": []
+    },
+    {
+      "term": "best",
+      "pattern": "\\bbest\\b",
+      "reason": "Unqualified superlative. Needs a named, current source such as an award or ranking.",
+      "allowed_in_claims": []
+    }
+  ]
+}

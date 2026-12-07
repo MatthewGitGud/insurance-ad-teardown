@@ -1,0 +1,52 @@
+{
+  "_about": "Proposed learnings shown on learn.html (stage 7). The statements, caveats and next steps are hand-written proposals. The evidence under each one is computed live from simulated_results.csv, run through the default gates in gates.json, so the numbers always match the data. Learnings use every test, including the control's iterations, which keep the control's angle and persona. A group's 'where' matches test tags: a list means 'any of these', {\"not\": [...]} means 'none of these'. 'applies_to.where' lists untested backlog ideas with those tags.",
+  "label": "From simulated data; needs real results to confirm.",
+  "engine_health": {
+    "_about": "The 'Is the engine working?' section on learn.html. The numbers are computed from simulated_results.csv and the default gates. 'watch' and 'later' are hand-written drafts for review (Dec 7, 2026), with no targets: the team sets those once it has real rounds to compare.",
+    "watch": [
+      { "title": "Kills should be cheap.", "text": "Most kills should happen at Gate 1, before an ad has spent much. A kill at Gate 3 means the earlier gates let a loser through." },
+      { "title": "Verdicts should come fast.", "text": "A growing share of tests stuck at 'needs more data' means budgets are too thin for the gate minimums." },
+      { "title": "Keep exploring.", "text": "A round made mostly of reworks of the control is tuning one ad, not finding new ideas." },
+      { "title": "The bar should move.", "text": "A test that keeps beating the control becomes the new control. If the control never changes, the engine isn't finding winners." }
+    ],
+    "later": ["tests launched per week", "days from idea to live ad", "share of tests that scale, round by round", "the control's cost per application over time", "people-hours per test"]
+  },
+  "learnings": [
+    {
+      "id": "video-scaled",
+      "dimension": "format",
+      "statement": "Video did the scaling. Every ad that scaled was a video; no static scaled.",
+      "caveat": "Most of the videos were new first frames on the control, a concept that was already working.",
+      "next": "Make the next round's static ideas as video too, and keep one static per round as a check.",
+      "groups": [
+        { "label": "Video", "where": { "format": ["video_talking_head", "video_ugc", "video_animated"] } },
+        { "label": "Static", "where": { "format": ["static"] } }
+      ],
+      "applies_to": { "label": "Untested backlog ideas briefed as static", "where": { "format": ["static"] } }
+    },
+    {
+      "id": "static-ctr",
+      "dimension": "format",
+      "statement": "For statics, clicks didn't predict quotes. Most statics that cleared Gate 1 on CTR then stalled at Gate 2. Every video that cleared Gate 1 also cleared Gate 2.",
+      "caveat": "Only a handful of statics, and half of them were headline tests on the control.",
+      "next": "Try a stricter Gate 1 for statics, or judge statics on cost per quote before adding spend.",
+      "groups": [
+        { "label": "Static", "where": { "format": ["static"] } },
+        { "label": "Video", "where": { "format": ["video_talking_head", "video_ugc", "video_animated"] } }
+      ],
+      "applies_to": { "label": "Would change", "text": "Gate 1 in gates.json (one threshold for statics, one for video)" }
+    },
+    {
+      "id": "named-persona",
+      "dimension": "persona",
+      "statement": "Ads written for a named audience went further than ads written for everyone. No 'general' ad passed Gate 2.",
+      "caveat": "Persona is tangled with angle here: the 'general' ads also tested different angles, so this can't yet separate who the ad speaks to from what it says.",
+      "next": "Give each new concept a named persona before it's made.",
+      "groups": [
+        { "label": "Named persona", "where": { "persona": { "not": ["general"] } } },
+        { "label": "General", "where": { "persona": ["general"] } }
+      ],
+      "applies_to": { "label": "Untested backlog ideas briefed for a general audience", "where": { "persona": ["general"] } }
+    }
+  ]
+}

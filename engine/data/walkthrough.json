@@ -1,0 +1,55 @@
+{
+  "_about": "The one-example walkthrough on example.html. The page computes every number, ad, score, flag and name from the other data files; this file holds only the example's id and the hand-written notes. The notes are drafts for review (Dec 7, 2026). 'ai' is what software does in the running engine (AI, or plain automation where marked); 'person' is the call a person makes.",
+  "concept": "G",
+  "why": "This idea starts from a real competitor ad and from a product PolicyMe sells but doesn't advertise, and it has the highest score in stage 1. It has no test results yet, so stages 5 to 7 show the test plan and what each possible verdict would trigger, not an outcome.",
+  "stages": {
+    "measure": {
+      "happens": "Nothing new to build. G's ads carry their ad ID in the link like every other test, so its quotes and applications land in the same results table. One check: G sends people to the critical illness page, not the life insurance quote flow, so the completed-quote event has to fire there too.",
+      "ai": "Automation: a scheduled job joins Meta's spend with PolicyMe's quote and application counts by ad ID.",
+      "person": "Confirms the critical illness quote flow is tracked before launch."
+    },
+    "ideas": {
+      "happens": "G came from comparing PolicyMe's live ads with competitors'. Canada Life runs a critical illness static near the top of its page; PolicyMe sells standalone critical illness but none of its 90 live ads mention it.",
+      "ai": "In the running engine: a weekly job re-captures the Ad Library and AI tags new ads with the fixed vocabulary, so gaps like this one show up each week. The scores are counted from the captures.",
+      "person": "Marks which ads run the idea (same, close or related), which is the one judgment in the score, and approves G for a test."
+    },
+    "make": {
+      "happens": "The brief comes straight from the hypothesis and its tags. A person adds the worry, three hooks and two first frames, and the plan crosses them into six variants.",
+      "ai": "AI drafts hook lines and headlines inside the brief, the hook type and the approved claims.",
+      "person": "Picks the three hooks and two frames, and approves the copy."
+    },
+    "compliance": {
+      "happens": "The three hooks and the body copy run through the same checker as stage 3.",
+      "ai": "Automation, not AI: a rules-based checker matches the copy against the claim library and the risk words. Same input, same flags.",
+      "person": "Approves each new claim with its source, or cuts it from the copy. The checker only catches claims with a signal like a number; a person reads the rest."
+    },
+    "launch": {
+      "happens": "Once the claim is approved, the engine builds the campaign, ad set and six ads, all paused, each named from its tags with its ad ID in the link.",
+      "ai": "Automation: the build is a script against Meta's Marketing API. Here it's a dry run, so nothing is sent.",
+      "person": "Checks the paused ads and switches them on."
+    },
+    "judge": {
+      "happens": "Each variant runs until it reaches a gate's minimum, then gets a verdict. The plan below says what reaching each gate takes.",
+      "ai": "Automation: the gates recompute every day from the results table.",
+      "person": "Nothing for clear verdicts. Looks at ITERATE calls and anything near a threshold."
+    },
+    "scale": {
+      "happens": "What each verdict would mean for G.",
+      "ai": "Automation proposes the action for each verdict.",
+      "person": "Approves budget increases and decides what a rework changes.",
+      "verdicts": [
+        {"status": "SCALE", "text": "Move the winning variant to the always-on campaign, raise its budget in steps, brief fresh variants before it wears out, and test it as PolicyMe's first critical illness control."},
+        {"status": "ITERATE", "gate": 2, "text": "People finish fewer quotes than the control. Back to Make: check the critical illness quote flow and how clearly the ad explains what critical illness pays for."},
+        {"status": "ITERATE", "gate": 3, "text": "Quotes are fine but applications cost too much. Back to Make: try a named audience, such as the self-employed from Canada Life's related ads, with copy that doesn't imply income replacement."},
+        {"status": "KILL", "gate": 1, "text": "The question hooks didn't stop the scroll. That doesn't disprove the idea: log it and try a different hook type before dropping critical illness."},
+        {"status": "KILL", "gate": 2, "text": "Clicks but expensive quotes. Log the reason and don't rerun the same ads."},
+        {"status": "NEEDS MORE DATA", "text": "Keep running to the gate's minimum, capped at about twice the planned time or budget."}
+      ]
+    },
+    "learn": {
+      "happens": "G's verdict rolls up with every other test under its tags, and the patterns go back to stage 1.",
+      "ai": "AI drafts the patterns in plain language from the roll-up.",
+      "person": "Confirms a pattern before it changes the scores or the gates."
+    }
+  }
+}

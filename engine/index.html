@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engine v0: the roadmap</title>
+  <meta name="description" content="Engine v0: a prototype of the loop that takes an insurance ad idea from hypothesis to a scale-or-kill decision and feeds what it learns into the next round.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..600;1,9..144,500..600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="engine.css">
+</head>
+<body>
+  <a class="skip" href="#roadmap">Skip to the roadmap</a>
+
+  <!-- topbar -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brandmark" href="./" aria-current="page">Engine v0</a>
+      <nav class="stage-nav" aria-label="Engine pages">
+        <a href="measure.html" class="explained"><span class="sn" aria-hidden="true">0</span><span class="visually-hidden">Stage 0: </span>Measure</a>
+        <a href="ideas.html"><span class="sn" aria-hidden="true">1</span><span class="visually-hidden">Stage 1: </span>Ideas</a>
+        <a href="make.html" class="explained"><span class="sn" aria-hidden="true">2</span><span class="visually-hidden">Stage 2: </span>Make</a>
+        <a href="compliance.html"><span class="sn" aria-hidden="true">3</span><span class="visually-hidden">Stage 3: </span>Compliance</a>
+        <a href="launch.html"><span class="sn" aria-hidden="true">4</span><span class="visually-hidden">Stage 4: </span>Launch</a>
+        <a href="judge.html"><span class="sn" aria-hidden="true">5</span><span class="visually-hidden">Stage 5: </span>Judge</a>
+        <a href="scale.html"><span class="sn" aria-hidden="true">6</span><span class="visually-hidden">Stage 6: </span>Scale or kill</a>
+        <a href="learn.html"><span class="sn" aria-hidden="true">7</span><span class="visually-hidden">Stage 7: </span>Learn</a>
+        <a href="example.html" class="ex-link">One example</a>
+      </nav>
+      <a class="out-link" href="../">Ad Teardown &rarr;</a>
+    </div>
+  </header>
+  <!-- /topbar -->
+
+  <main>
+    <section class="roadmap-head wrap">
+      <h1>From ad idea to decision, every week</h1>
+      <p class="lede">Engine v0 is a prototype of the loop that turns an ad idea into a test, judges it, and feeds what it learns into the next round, so a small team can test far more ideas a month. <a href="example.html">Follow one idea through every stage &rarr;</a></p>
+    </section>
+
+    <section class="wrap roadmap" id="roadmap" aria-labelledby="rm-h">
+      <h2 id="rm-h" class="visually-hidden">The roadmap</h2>
+
+      <p class="rm-label">Foundation &middot; set up once</p>
+      <ol class="foundation" start="0">
+        <li class="stage-card explained">
+          <div class="sc-top"><span class="sn" aria-hidden="true">0</span><h3><a href="measure.html"><span class="visually-hidden">Stage 0: </span>Measure</a></h3><span class="st">Explained</span></div>
+          <p>Trace every quote and application back to the ad that drove it, so every test has a cost per quote and a cost per application.</p>
+          <p class="sc-stat" data-stat="measure"></p>
+        </li>
+      </ol>
+
+      <p class="rm-label rm-loop-label">The test loop &middot; runs every week</p>
+      <ol class="loop">
+        <li class="stage-card built">
+          <div class="sc-top"><span class="sn" aria-hidden="true">1</span><h3><a href="ideas.html"><span class="visually-hidden">Stage 1: </span>Ideas</a></h3><span class="st">Built</span></div>
+          <p>Ideas from PolicyMe's own ads and products, and gaps found by comparing it with competitors, become scored hypotheses.</p>
+          <p class="sc-stat" data-stat="ideas"></p>
+        </li>
+        <li class="stage-card explained">
+          <div class="sc-top"><span class="sn" aria-hidden="true">2</span><h3><a href="make.html"><span class="visually-hidden">Stage 2: </span>Make</a></h3><span class="st">Explained</span></div>
+          <p>Each hypothesis becomes a brief, and each brief a small set of variants: hooks, first frames and headlines.</p>
+          <p class="sc-stat" data-stat="make"></p>
+        </li>
+        <li class="stage-card built">
+          <div class="sc-top"><span class="sn" aria-hidden="true">3</span><h3><a href="compliance.html"><span class="visually-hidden">Stage 3: </span>Compliance</a></h3><span class="st">Built</span></div>
+          <p>Copy is checked against approved claims, fine print and risk words before a person reviews it.</p>
+          <p class="sc-stat" data-stat="compliance"></p>
+        </li>
+        <li class="stage-card built">
+          <div class="sc-top"><span class="sn" aria-hidden="true">4</span><h3><a href="launch.html"><span class="visually-hidden">Stage 4: </span>Launch</a></h3><span class="st">Built</span></div>
+          <p>Campaign, ad set and ads are built paused, named from their tags, with tracking on every ad.</p>
+          <p class="sc-stat" data-stat="launch"></p>
+        </li>
+        <li class="stage-card built">
+          <div class="sc-top"><span class="sn" aria-hidden="true">5</span><h3><a href="judge.html"><span class="visually-hidden">Stage 5: </span>Judge</a></h3><span class="st">Built</span></div>
+          <p>Three gates compare each ad with the account average and with the control, and give it a verdict.</p>
+          <p class="sc-stat" data-stat="judge"></p>
+        </li>
+        <li class="stage-card built">
+          <div class="sc-top"><span class="sn" aria-hidden="true">6</span><h3><a href="scale.html"><span class="visually-hidden">Stage 6: </span>Scale or kill</a></h3><span class="st">Built</span></div>
+          <p>Each verdict becomes an action: more budget, a rework, a pause, or more time to collect data.</p>
+          <p class="sc-stat" data-stat="scale"></p>
+        </li>
+        <li class="stage-card built">
+          <div class="sc-top"><span class="sn" aria-hidden="true">7</span><h3><a href="learn.html"><span class="visually-hidden">Stage 7: </span>Learn</a></h3><span class="st">Built</span></div>
+          <p>Verdicts roll up by angle, format and persona, and the patterns go back to stage 1.</p>
+          <p class="sc-stat" data-stat="learn"></p>
+        </li>
+        <li class="loop-back" aria-label="The loop">
+          <span class="lb-icon" aria-hidden="true">&#8635;</span>
+          <p><strong>Back to stage 1.</strong> A confirmed learning changes which ideas get briefed next and where the gates sit. Then the loop runs again.</p>
+        </li>
+      </ol>
+
+      <p class="rm-key">
+        <span><span class="sn" aria-hidden="true">1</span><span><strong>Built:</strong> a working page that runs on the files in <code>engine/data/</code>.</span></span>
+        <span><span class="sn explained" aria-hidden="true">0</span><span><strong>Explained:</strong> a page that walks through what happens. These stages need access a public prototype shouldn't have.</span></span>
+      </p>
+    </section>
+
+    <section class="wrap section capacity" id="capacity" aria-labelledby="cap-h">
+      <h2 id="cap-h">How many ideas a month?</h2>
+      <p class="section-intro">The gates are what let a fixed budget test more ideas. Every variant gets a cheap first look, and only the few that keep passing get the expensive cost-per-application test. Change the inputs to see how far a budget goes.</p>
+      <div class="cap-grid">
+        <form class="panel cap-inputs" id="cap-form" onsubmit="return false">
+          <h3>Inputs</h3>
+          <label class="field" for="cap-budget">Monthly test budget (CAD)
+            <input type="number" id="cap-budget" min="1000" step="1000" inputmode="decimal">
+          </label>
+          <p class="rank-key" id="cap-budget-note"></p>
+          <label class="field" for="cap-variants">Variants per idea
+            <input type="number" id="cap-variants" min="1" max="12" step="1" inputmode="numeric">
+          </label>
+          <label class="field" for="cap-rule">Who gets the Gate 3 test
+            <select id="cap-rule">
+              <option value="best">The best variant per idea</option>
+              <option value="all">Every variant that passes Gate 2</option>
+            </select>
+          </label>
+          <div class="cap-rates">
+            <label class="field" for="cap-p1">Pass Gate 1 (%)
+              <input type="number" id="cap-p1" min="1" max="100" step="5" inputmode="numeric">
+            </label>
+            <label class="field" for="cap-p2">Pass Gate 2 (%)
+              <input type="number" id="cap-p2" min="1" max="100" step="5" inputmode="numeric">
+            </label>
+          </div>
+          <p class="rank-key" id="cap-rates-note"></p>
+          <button type="button" class="ghost-sm" id="cap-reset">Reset</button>
+        </form>
+        <div class="panel cap-out" id="cap-out" aria-live="polite"></div>
+      </div>
+      <p class="note" id="cap-note"></p>
+    </section>
+
+    <section class="wrap section" aria-labelledby="google-h">
+      <h2 id="google-h">Meta first, then Google</h2>
+      <p class="section-intro">The prototype runs on Meta because its unit of testing, one creative in one ad, maps cleanly onto the loop. Most of the engine carries over to Google unchanged: the ideas and their tags, the copy check, the names, the tracking down to the ad, the gates and the learnings. What changes is what a variant is. A search ad is a set of up to 15 headlines and 4 descriptions that Google mixes and matches, so a search test compares headline sets and reads Google's per-headline reporting rather than one ad against another. YouTube and Demand Gen ads are closer to Meta's and fit the hook-and-first-frame plan as it is. Launch would build them through the Google Ads API, which needs a developer token Google approves.</p>
+    </section>
+
+    <section class="wrap section" aria-labelledby="real-h">
+      <h2 id="real-h">What's real and what's simulated</h2>
+      <p class="section-intro">The ads, ranks, claims and tags are real. The performance data is made up so every decision rule has something to act on, and every page that uses it says so in a red bar.</p>
+      <div class="split">
+        <div class="panel">
+          <h3>Real</h3>
+          <ul class="plain">
+            <li><strong>Ads.</strong> Every ad cited is a public Meta Ad Library ad, linked by its library ID.</li>
+            <li><strong>Ranks.</strong> An ad's position on its own brand's Ad Library page, sorted by impressions, captured Dec 6, 2026. Ranks are relative, they aren't results, and they're never compared across brands.</li>
+            <li><strong>Claims.</strong> Four claims from PolicyMe's public pages, with their sources, conditions and fine print, checked Dec 6, 2026. A stand-in for an approved-claims library, not PolicyMe's internal one.</li>
+            <li><strong>Tags and scores.</strong> Tags are judgment calls made with the fixed vocabulary below, reviewed by hand. An idea's two scores are counted from the ads that already run it: evidence from their dates, copies and ranks, novelty from who runs them. Deciding which ads run an idea is the judgment call.</li>
+          </ul>
+        </div>
+        <div class="panel sim-panel">
+          <h3>Simulated</h3>
+          <ul class="plain">
+            <li><strong>All performance data.</strong> Spend, impressions, 3-second plays, clicks, quotes, applications and days running.</li>
+            <li><strong>Verdicts and learnings.</strong> Stages 5 to 7 run real rules on that made-up data, so they show what each stage would produce, not what PolicyMe's ads would do.</li>
+            <li><strong>Account IDs.</strong> The ad account, page and pixel IDs on the Launch page are placeholders. Nothing is sent to Meta.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Every stage reads plain files in <code>engine/data/</code>. Export real results with the same columns as <code>simulated_results.csv</code>, replace the file, and stages 5 to 7 run on real data with no code changes.</p>
+    </section>
+
+    <section class="wrap section" aria-labelledby="tags-h">
+      <h2 id="tags-h">One set of tags runs through every stage</h2>
+      <p class="section-intro">Every idea, ad and result carries the same tags. Ideas are written with them, Make carries them into each variant, Launch writes them into the ad name, and Learn rolls results up by them. Values come from <code>engine/data/taxonomy.json</code>.</p>
+      <div class="vocab" id="vocab"></div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p><strong>An independent portfolio project.</strong> Not affiliated with or endorsed by PolicyMe or any brand shown.</p>
+    <p>The competitor scan behind stage 1 is written up separately in the <a href="../">Canadian Insurance Ad Teardown</a>. You don't need it to follow the engine.</p>
+  </footer>
+
+  <script src="engine.js" defer></script>
+  <script src="roadmap.js" defer></script>
+</body>
+</html>

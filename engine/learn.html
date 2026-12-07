@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engine v0 · 7 Learn</title>
+  <meta name="description" content="Engine v0 prototype: test verdicts rolled up by angle, format and persona, with proposed learnings. Simulated data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..600;1,9..144,500..600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="engine.css">
+</head>
+<body>
+  <a class="skip" href="#learnings">Skip to learnings</a>
+
+  <!-- topbar -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brandmark" href="./">Engine v0</a>
+      <nav class="stage-nav" aria-label="Engine pages">
+        <a href="measure.html" class="explained"><span class="sn" aria-hidden="true">0</span><span class="visually-hidden">Stage 0: </span>Measure</a>
+        <a href="ideas.html"><span class="sn" aria-hidden="true">1</span><span class="visually-hidden">Stage 1: </span>Ideas</a>
+        <a href="make.html" class="explained"><span class="sn" aria-hidden="true">2</span><span class="visually-hidden">Stage 2: </span>Make</a>
+        <a href="compliance.html"><span class="sn" aria-hidden="true">3</span><span class="visually-hidden">Stage 3: </span>Compliance</a>
+        <a href="launch.html"><span class="sn" aria-hidden="true">4</span><span class="visually-hidden">Stage 4: </span>Launch</a>
+        <a href="judge.html"><span class="sn" aria-hidden="true">5</span><span class="visually-hidden">Stage 5: </span>Judge</a>
+        <a href="scale.html"><span class="sn" aria-hidden="true">6</span><span class="visually-hidden">Stage 6: </span>Scale or kill</a>
+        <a href="learn.html" aria-current="page"><span class="sn" aria-hidden="true">7</span><span class="visually-hidden">Stage 7: </span>Learn</a>
+        <a href="example.html" class="ex-link">One example</a>
+      </nav>
+      <a class="out-link" href="../">Ad Teardown &rarr;</a>
+    </div>
+  </header>
+  <!-- /topbar -->
+
+  <div class="sim-banner" role="note">
+    <div class="wrap"><strong>SIMULATED DATA</strong><span>Every result on this page comes from made-up test data. None of it is PolicyMe performance.</span></div>
+  </div>
+
+  <main>
+    <section class="page-head wrap">
+      <!-- stagehead -->
+      <p class="crumbs"><a href="./">&larr; All stages</a></p>
+      <p class="stage-tag"><span class="sn" aria-hidden="true">7</span>Stage 7 &middot; Learn <span class="st">Built</span></p>
+      <!-- /stagehead -->
+      <h1>What the tests say so far</h1>
+      <p class="lede">Whether the engine itself is working, then every verdict from the <a href="judge.html">stage 5</a> gates, rolled up by angle, format and persona, so the next round of ideas starts from what worked. A learning stays a proposal until real results confirm it.</p>
+    </section>
+
+    <section class="wrap section health" aria-labelledby="health-h">
+      <h2 id="health-h">Is the engine working?</h2>
+      <p class="section-intro">The engine's job is to test more ideas without more people, and to get each test to a decision quickly and cheaply. These numbers measure that for this round, from the same simulated results.</p>
+      <p class="sim-label" id="health-sim"></p>
+      <dl class="tally" id="tally"></dl>
+      <p class="rank-key" id="tally-note"></p>
+      <div class="split health-split">
+        <div class="panel">
+          <h3>Where tests stopped</h3>
+          <ul class="plain stops" id="stops"></ul>
+        </div>
+        <div class="panel">
+          <h3>What to watch</h3>
+          <ul class="plain" id="watch"></ul>
+        </div>
+      </div>
+      <p class="note" id="later"></p>
+    </section>
+
+    <section class="wrap" id="learnings" aria-labelledby="learn-h">
+      <div class="panel learn-box">
+        <h2 id="learn-h">Proposed learnings</h2>
+        <p class="learn-sub">Patterns worth checking with real results. Each one shows the numbers behind it and what it would change if it holds.</p>
+        <ol class="learn-list" id="learn-list"></ol>
+        <p class="note" id="angle-note" hidden></p>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="breakdown-h">
+      <h2 id="breakdown-h">Results by tag</h2>
+      <p class="section-intro">One test is one ad in the results file. Each chip is a test, coloured by its verdict. A test that passed Gate 2 also passed Gate 1, so the counts only go down from left to right.</p>
+      <div class="btn-row learn-controls">
+        <label class="check"><input type="checkbox" id="include-iter" checked> Include the control's iterations</label>
+        <span class="legend" id="legend" aria-hidden="true"></span>
+      </div>
+      <div id="breakdowns"></div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="how-h">
+      <h2 id="how-h">How this feeds back</h2>
+      <ol class="steps">
+        <li><strong>Roll up.</strong> Every test keeps the tags of the hypothesis it came from (angle, persona) plus its own format. The control's iterations keep the control's tags.</li>
+        <li><strong>Look for patterns, not winners.</strong> One ad scaling says little. A tag that keeps passing gates across different concepts is a pattern worth a second test.</li>
+        <li><strong>Close the loop.</strong> A confirmed learning changes the <a href="ideas.html">backlog</a> (which ideas to brief next, and how) or the <a href="judge.html">gates</a> (where to set the bar).</li>
+      </ol>
+      <p class="rank-key">Verdicts use the default thresholds in <code>data/gates.json</code> and the same gate logic as the Judge page. Tags come from <code>data/hypotheses.json</code>, and the learning statements from <code>data/learnings.json</code>. The numbers under each learning are computed, so they change when the data does.</p>
+    </section>
+
+    <!-- pager -->
+    <nav class="pager wrap" aria-label="Stages">
+      <a class="prev" href="scale.html"><small>Previous stage</small><span class="p-name"><span class="sn" aria-hidden="true">6</span>Scale or kill</span></a>
+      <a class="up" href="./">All stages</a>
+      <a class="next" href="ideas.html"><small>Next round starts at</small><span class="p-name"><span class="sn" aria-hidden="true">1</span>Ideas</span></a>
+    </nav>
+    <!-- /pager -->
+  </main>
+
+  <footer class="footer wrap">
+    <p><strong>An independent portfolio project.</strong> Not affiliated with or endorsed by PolicyMe or any brand shown.</p>
+    <p>Performance data on this page is simulated.</p>
+  </footer>
+
+  <script src="engine.js" defer></script>
+  <script src="learn.js" defer></script>
+</body>
+</html>

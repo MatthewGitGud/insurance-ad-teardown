@@ -1932,13 +1932,13 @@
   "days_running": 101,
   "product": "term_life",
   "format": "static",
-  "primary_angle": "competitor_comparison",
+  "primary_angle": "offer_discount",
   "secondary_angles": [
+   "competitor_comparison",
    "price_savings",
    "speed_convenience",
    "no_medical_exam",
-   "social_proof",
-   "offer_discount"
+   "social_proof"
   ],
   "audience": "couples",
   "hook": "Couples save 10% on their first year of life insurance. Get your quote in 30 seconds!",
@@ -1949,7 +1949,7 @@
    "price_table",
    "reviews"
   ],
-  "notes": "Compares $100k prices with Sun Life, Canada Life and BMO (rates for a 55-year-old woman). Audience from post text; the creative shows no people.",
+  "notes": "Updated Dec 6: originally tagged as price comparison. Now tagged as the couples-discount concept, the post text shared by 25 active ads (Engine v0 control). The image compares $100k prices with Sun Life, Canada Life and BMO (rates for a 55-year-old woman). Audience from post text; the creative shows no people.",
   "video_hook": null,
   "video_hook_partial": false,
   "language": "en",

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engine v0 · 3 Compliance</title>
+  <meta name="description" content="Engine v0 prototype: check ad copy against an approved-claims library and a list of risk words before it goes to review.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..600;1,9..144,500..600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="engine.css">
+</head>
+<body>
+  <a class="skip" href="#copy">Skip to the checker</a>
+
+  <!-- topbar -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brandmark" href="./">Engine v0</a>
+      <nav class="stage-nav" aria-label="Engine pages">
+        <a href="measure.html" class="explained"><span class="sn" aria-hidden="true">0</span><span class="visually-hidden">Stage 0: </span>Measure</a>
+        <a href="ideas.html"><span class="sn" aria-hidden="true">1</span><span class="visually-hidden">Stage 1: </span>Ideas</a>
+        <a href="make.html" class="explained"><span class="sn" aria-hidden="true">2</span><span class="visually-hidden">Stage 2: </span>Make</a>
+        <a href="compliance.html" aria-current="page"><span class="sn" aria-hidden="true">3</span><span class="visually-hidden">Stage 3: </span>Compliance</a>
+        <a href="launch.html"><span class="sn" aria-hidden="true">4</span><span class="visually-hidden">Stage 4: </span>Launch</a>
+        <a href="judge.html"><span class="sn" aria-hidden="true">5</span><span class="visually-hidden">Stage 5: </span>Judge</a>
+        <a href="scale.html"><span class="sn" aria-hidden="true">6</span><span class="visually-hidden">Stage 6: </span>Scale or kill</a>
+        <a href="learn.html"><span class="sn" aria-hidden="true">7</span><span class="visually-hidden">Stage 7: </span>Learn</a>
+        <a href="example.html" class="ex-link">One example</a>
+      </nav>
+      <a class="out-link" href="../">Ad Teardown &rarr;</a>
+    </div>
+  </header>
+  <!-- /topbar -->
+
+  <main>
+    <section class="page-head wrap">
+      <!-- stagehead -->
+      <p class="crumbs"><a href="./">&larr; All stages</a></p>
+      <p class="stage-tag"><span class="sn" aria-hidden="true">3</span>Stage 3 &middot; Compliance <span class="st">Built</span></p>
+      <!-- /stagehead -->
+      <h1>Pre-check ad copy</h1>
+      <p class="lede">Paste ad copy to check it against the approved-claims library and the risk-word list. Anything flagged goes to a person; nothing here replaces legal review.</p>
+    </section>
+
+    <section class="wrap">
+      <div class="checker">
+        <div class="panel">
+          <label class="field" for="copy" style="font-size:14px">Ad copy</label>
+          <textarea id="copy" spellcheck="true" placeholder="Paste headline, post text and on-image copy here."></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn" id="check">Check copy</button>
+            <button type="button" class="ghost-sm" id="ex-e">Load example: concept E</button>
+            <button type="button" class="ghost-sm" id="ex-couples">Load example: couples discount</button>
+          </div>
+          <p class="rank-key" id="ex-note" aria-live="polite"></p>
+        </div>
+        <div class="panel" id="out" aria-live="polite">
+          <p class="rank-key">Results appear here.</p>
+        </div>
+      </div>
+      <p class="note">This claim library holds four claims taken from PolicyMe's public pages, not PolicyMe's internal approvals. A flag means "a person should check this", not "this ad is non-compliant".</p>
+    </section>
+
+    <section class="wrap section" aria-labelledby="how-h">
+      <h2 id="how-h">What it checks</h2>
+      <ol class="steps">
+        <li><strong>NEW CLAIM.</strong> A sentence with a number, percentage, dollar amount or sweeping word ("usually", "most", "every") that doesn't match an approved claim, or an approved claim reworded.</li>
+        <li><strong>MISSING FINE PRINT.</strong> An approved claim used without the fine print that has to travel with it.</li>
+        <li><strong>CONDITIONS UNRESOLVED.</strong> An approved claim whose sources disagree, so there is no single approved version yet.</li>
+        <li><strong>RISK WORD.</strong> Words like "guaranteed", "free" or "best" that need a person to read the context. "Free" passes only inside the approved child-coverage wording.</li>
+      </ol>
+      <p class="rank-key">What it can't do: judge tone, images or video, or claims made without numbers or sweeping words. It reads <code>data/claims.json</code> and <code>data/risk_words.json</code>, so legal can update the library without touching code.</p>
+    </section>
+
+    <section class="wrap library" aria-labelledby="lib-h">
+      <h2 id="lib-h">The library</h2>
+      <div id="library"></div>
+    </section>
+
+    <!-- pager -->
+    <nav class="pager wrap" aria-label="Stages">
+      <a class="prev" href="make.html"><small>Previous stage</small><span class="p-name"><span class="sn explained" aria-hidden="true">2</span>Make</span></a>
+      <a class="up" href="./">All stages</a>
+      <a class="next" href="launch.html"><small>Next stage</small><span class="p-name"><span class="sn" aria-hidden="true">4</span>Launch</span></a>
+    </nav>
+    <!-- /pager -->
+  </main>
+
+  <footer class="footer wrap">
+    <p><strong>An independent portfolio project.</strong> Not affiliated with or endorsed by PolicyMe or any brand shown.</p>
+  </footer>
+
+  <script src="engine.js" defer></script>
+  <script src="compliance.js" defer></script>
+</body>
+</html>

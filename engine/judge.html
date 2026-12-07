@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engine v0 · 5 Judge</title>
+  <meta name="description" content="Engine v0 prototype: three gates that decide which test ads to kill, iterate or scale. Simulated data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..600;1,9..144,500..600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="engine.css">
+</head>
+<body>
+  <a class="skip" href="#results">Skip to results</a>
+
+  <!-- topbar -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brandmark" href="./">Engine v0</a>
+      <nav class="stage-nav" aria-label="Engine pages">
+        <a href="measure.html" class="explained"><span class="sn" aria-hidden="true">0</span><span class="visually-hidden">Stage 0: </span>Measure</a>
+        <a href="ideas.html"><span class="sn" aria-hidden="true">1</span><span class="visually-hidden">Stage 1: </span>Ideas</a>
+        <a href="make.html" class="explained"><span class="sn" aria-hidden="true">2</span><span class="visually-hidden">Stage 2: </span>Make</a>
+        <a href="compliance.html"><span class="sn" aria-hidden="true">3</span><span class="visually-hidden">Stage 3: </span>Compliance</a>
+        <a href="launch.html"><span class="sn" aria-hidden="true">4</span><span class="visually-hidden">Stage 4: </span>Launch</a>
+        <a href="judge.html" aria-current="page"><span class="sn" aria-hidden="true">5</span><span class="visually-hidden">Stage 5: </span>Judge</a>
+        <a href="scale.html"><span class="sn" aria-hidden="true">6</span><span class="visually-hidden">Stage 6: </span>Scale or kill</a>
+        <a href="learn.html"><span class="sn" aria-hidden="true">7</span><span class="visually-hidden">Stage 7: </span>Learn</a>
+        <a href="example.html" class="ex-link">One example</a>
+      </nav>
+      <a class="out-link" href="../">Ad Teardown &rarr;</a>
+    </div>
+  </header>
+  <!-- /topbar -->
+
+  <div class="sim-banner" role="note">
+    <div class="wrap"><strong>SIMULATED DATA</strong><span>Every number on this page is made up to show how the gates work. None of it is PolicyMe performance.</span><span>Numbers were chosen so each verdict appears at least once. They don't predict which concept would win.</span></div>
+  </div>
+
+  <main>
+    <section class="page-head wrap">
+      <!-- stagehead -->
+      <p class="crumbs"><a href="./">&larr; All stages</a></p>
+      <p class="stage-tag"><span class="sn" aria-hidden="true">5</span>Stage 5 &middot; Judge <span class="st">Built</span></p>
+      <!-- /stagehead -->
+      <h1>Three gates, one verdict</h1>
+      <p class="lede">Each test ad passes through three gates, from cheap early signals to cost per application. Change any threshold and every verdict updates. <a href="scale.html">Stage 6</a> turns each verdict into an action.</p>
+    </section>
+
+    <section class="wrap" aria-labelledby="gates-h">
+      <h2 id="gates-h" class="visually-hidden">Gate thresholds</h2>
+      <div class="gates" id="gates"></div>
+      <div class="btn-row">
+        <button type="button" class="ghost-sm" id="reset">Reset to defaults</button>
+        <span class="rank-key" id="changed-note" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="wrap" id="results" aria-labelledby="results-h">
+      <h2 id="results-h" class="visually-hidden">Results</h2>
+      <div class="summary" id="summary" aria-live="polite"></div>
+      <p class="avgs" id="avgs"></p>
+      <table class="results" id="table">
+        <thead>
+          <tr>
+            <th scope="col">Ad</th>
+            <th scope="col">Verdict</th>
+            <th scope="col" class="num">Spend</th>
+            <th scope="col" class="num">Hook rate / CTR</th>
+            <th scope="col" class="num">Cost per quote</th>
+            <th scope="col" class="num">Cost per application</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="note warn">Concepts A, D and E test angles PolicyMe already runs (see <a href="ideas.html">stage 1</a>). Their verdicts here are scripted to show each gate working, not predictions.</p>
+    </section>
+
+    <section class="wrap section" aria-labelledby="how-h">
+      <h2 id="how-h">How the gates work</h2>
+      <ol class="steps">
+        <li><strong>Gate 1: does the first second work?</strong> Once an ad has the minimum spend and days, compare its hook rate (3-second plays ÷ impressions, for video) or CTR (link clicks ÷ impressions, for statics) with the account average for that format. Well below average means KILL. This gate is cheap, so most losers die here.</li>
+        <li><strong>Gate 2: do clicks turn into quotes?</strong> Once an ad has enough completed quotes, compare its cost per completed quote with the control's. Close to the control passes, a bit worse means ITERATE (keep the idea, fix the ad), much worse means KILL.</li>
+        <li><strong>Gate 3: do quotes turn into applications?</strong> Once an ad has enough applications, compare its cost per application with the control's. Cheaper than the control means SCALE.</li>
+        <li><strong>Not enough data yet</strong> is a verdict too. An ad below a gate's minimum keeps running until it has enough to judge, for up to about twice the planned time. A variant Meta won't spend on at all counts as failing Gate 1: Meta has already judged its first second (see <a href="launch.html">Launch</a>).</li>
+        <li><strong>The minimums are floors, not proof.</strong> 15 quotes or 30 applications is enough to stop the team judging on almost nothing, but not enough to tell a slightly better ad from a lucky one: at those counts, costs swing by about a quarter (15 quotes) or a fifth (30 applications) from chance alone. A verdict decides where the next dollar goes. Confidence comes from a pattern repeating across different ideas, which <a href="learn.html">stage 7</a> tracks.</li>
+      </ol>
+      <p class="rank-key">The control is the couples-discount concept, PolicyMe's highest-ranked ad by impressions (its library ID is real; its numbers here are simulated). Thresholds load from <code>data/gates.json</code> and ads from <code>data/simulated_results.csv</code>, so a real export with the same columns would run through the same rules.</p>
+    </section>
+
+    <!-- pager -->
+    <nav class="pager wrap" aria-label="Stages">
+      <a class="prev" href="launch.html"><small>Previous stage</small><span class="p-name"><span class="sn" aria-hidden="true">4</span>Launch</span></a>
+      <a class="up" href="./">All stages</a>
+      <a class="next" href="scale.html"><small>Next stage</small><span class="p-name"><span class="sn" aria-hidden="true">6</span>Scale or kill</span></a>
+    </nav>
+    <!-- /pager -->
+  </main>
+
+  <footer class="footer wrap">
+    <p><strong>An independent portfolio project.</strong> Not affiliated with or endorsed by PolicyMe or any brand shown.</p>
+    <p>Performance data on this page is simulated.</p>
+  </footer>
+
+  <script src="engine.js" defer></script>
+  <script src="judge.js" defer></script>
+</body>
+</html>

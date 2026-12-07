@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engine v0 · 0 Measure</title>
+  <meta name="description" content="Engine v0, stage 0: trace every quote and application back to the ad that drove it, so every test has a cost per quote and a cost per application.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..600;1,9..144,500..600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="engine.css">
+</head>
+<body>
+  <a class="skip" href="#steps-h">Skip to what happens</a>
+
+  <!-- topbar -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brandmark" href="./">Engine v0</a>
+      <nav class="stage-nav" aria-label="Engine pages">
+        <a href="measure.html" class="explained" aria-current="page"><span class="sn" aria-hidden="true">0</span><span class="visually-hidden">Stage 0: </span>Measure</a>
+        <a href="ideas.html"><span class="sn" aria-hidden="true">1</span><span class="visually-hidden">Stage 1: </span>Ideas</a>
+        <a href="make.html" class="explained"><span class="sn" aria-hidden="true">2</span><span class="visually-hidden">Stage 2: </span>Make</a>
+        <a href="compliance.html"><span class="sn" aria-hidden="true">3</span><span class="visually-hidden">Stage 3: </span>Compliance</a>
+        <a href="launch.html"><span class="sn" aria-hidden="true">4</span><span class="visually-hidden">Stage 4: </span>Launch</a>
+        <a href="judge.html"><span class="sn" aria-hidden="true">5</span><span class="visually-hidden">Stage 5: </span>Judge</a>
+        <a href="scale.html"><span class="sn" aria-hidden="true">6</span><span class="visually-hidden">Stage 6: </span>Scale or kill</a>
+        <a href="learn.html"><span class="sn" aria-hidden="true">7</span><span class="visually-hidden">Stage 7: </span>Learn</a>
+        <a href="example.html" class="ex-link">One example</a>
+      </nav>
+      <a class="out-link" href="../">Ad Teardown &rarr;</a>
+    </div>
+  </header>
+  <!-- /topbar -->
+
+  <main>
+    <section class="page-head wrap">
+      <!-- stagehead -->
+      <p class="crumbs"><a href="./">&larr; All stages</a></p>
+      <p class="stage-tag explained"><span class="sn" aria-hidden="true">0</span>Stage 0 &middot; Measure <span class="st">Explained</span></p>
+      <!-- /stagehead -->
+      <h1>Trace every quote back to an ad</h1>
+      <p class="lede">Judge compares ads on cost per quote and cost per application. That only works if every quote and application can be traced to the ad that drove it. This stage is set up once, before the first test, and then runs underneath every round.</p>
+    </section>
+
+    <section class="wrap">
+      <div class="flow">
+        <div class="panel">
+          <h2>Goes in</h2>
+          <p>Every ad from stage 4 carries <code>utm_content={{ad.id}}</code> on its link, and Meta fills in the ad's ID when someone clicks. Meta also reports what each ad spent and delivered.</p>
+        </div>
+        <div class="panel">
+          <h2>Comes out</h2>
+          <p>One row per ad, updated daily, with the 11 columns below. Judge, Scale or kill and Learn all read this table.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="steps-h">
+      <h2 id="steps-h">What happens</h2>
+      <ol class="steps">
+        <li><strong>Carry the ad ID into the quote.</strong> When someone lands from an ad, the site keeps the ad ID from <code>utm_content</code> with their visit and writes it onto the quote when they finish it, and onto the application if they apply.</li>
+        <li><strong>Count the two moments that matter.</strong> A completed quote and a submitted application. Each one is stored in PolicyMe's own data with the ad ID, and sent to Meta as a conversion (pixel and Conversions API) so Meta can optimize toward it. The Launch page assumes the pixel fires Lead on a completed quote.</li>
+        <li><strong>Pull spend and delivery.</strong> Each day, pull spend, impressions, 3-second video plays and link clicks for every ad from Meta's Insights API.</li>
+        <li><strong>Join on the ad ID and write one row per ad.</strong> Spend and delivery come from Meta; quotes and applications come from PolicyMe's own count.</li>
+      </ol>
+      <ul class="plain" style="max-width:80ch">
+        <li><strong>Why PolicyMe's count, not Meta's.</strong> Meta's reported conversions depend on its attribution window and miss people who opt out of tracking, so they rarely match a company's own numbers. The ad ID lets the engine use Meta for cost and PolicyMe for outcomes.</li>
+        <li><strong>Why the gates stop at applications.</strong> Policies are issued after underwriting, later than a weekly test can wait. Issued policies are still worth tracking by ad ID, to check that cheap applications aren't the ones that fall through.</li>
+      </ul>
+    </section>
+
+    <section class="wrap section" aria-labelledby="cols-h">
+      <h2 id="cols-h">The table this stage produces</h2>
+      <p class="section-intro">One row per ad. Judge works out hook rate (3-second plays ÷ impressions), CTR (link clicks ÷ impressions), cost per quote (spend ÷ completed quotes) and cost per application (spend ÷ applications) from these columns.</p>
+      <table class="results cols" id="cols">
+        <thead>
+          <tr><th scope="col">Column</th><th scope="col">What it holds</th><th scope="col">From</th></tr>
+        </thead>
+        <tbody>
+          <tr data-col="ad_id"><td><code>ad_id</code></td><td>Meta's ID for the ad. Every other number is joined on it.</td><td><span class="src meta">Meta</span></td></tr>
+          <tr data-col="concept"><td><code>concept</code></td><td>The idea the ad tests: A to H from stage 1, CONTROL, or CONTROL-ITERATION.</td><td><span class="src">Ad name</span></td></tr>
+          <tr data-col="name"><td><code>name</code></td><td>A readable name for the ad.</td><td><span class="src">Ad name</span></td></tr>
+          <tr data-col="format"><td><code>format</code></td><td>Static or a type of video. Decides whether Gate 1 uses hook rate or CTR.</td><td><span class="src">Ad name</span></td></tr>
+          <tr data-col="spend"><td><code>spend</code></td><td>Dollars spent.</td><td><span class="src meta">Meta</span></td></tr>
+          <tr data-col="impressions"><td><code>impressions</code></td><td>Times the ad was shown.</td><td><span class="src meta">Meta</span></td></tr>
+          <tr data-col="video_3s_plays"><td><code>video_3s_plays</code></td><td>Plays of 3 seconds or more. Blank for statics.</td><td><span class="src meta">Meta</span></td></tr>
+          <tr data-col="link_clicks"><td><code>link_clicks</code></td><td>Clicks through to the landing page.</td><td><span class="src meta">Meta</span></td></tr>
+          <tr data-col="completed_quotes"><td><code>completed_quotes</code></td><td>Quotes finished on the site, traced to this ad.</td><td><span class="src pm">PolicyMe</span></td></tr>
+          <tr data-col="applications"><td><code>applications</code></td><td>Applications submitted, traced to this ad.</td><td><span class="src pm">PolicyMe</span></td></tr>
+          <tr data-col="days_running"><td><code>days_running</code></td><td>Days since the ad went live.</td><td><span class="src meta">Meta</span></td></tr>
+        </tbody>
+      </table>
+      <p class="note" id="contract" aria-live="polite"></p>
+    </section>
+
+    <section class="wrap section" aria-labelledby="why-h">
+      <h2 id="why-h">Why it isn't built here</h2>
+      <p class="section-intro">This stage needs PolicyMe's ad account, site analytics and quote data, and a public prototype shouldn't touch any of them. So stages 5 to 7 run on a simulated file with exactly these columns. A real export in the same shape would run through the same rules with no code changes.</p>
+    </section>
+
+    <!-- pager -->
+    <nav class="pager wrap" aria-label="Stages">
+      <span></span>
+      <a class="up" href="./">All stages</a>
+      <a class="next" href="ideas.html"><small>Next stage</small><span class="p-name"><span class="sn" aria-hidden="true">1</span>Ideas</span></a>
+    </nav>
+    <!-- /pager -->
+  </main>
+
+  <footer class="footer wrap">
+    <p><strong>An independent portfolio project.</strong> Not affiliated with or endorsed by PolicyMe or any brand shown.</p>
+  </footer>
+
+  <script src="engine.js" defer></script>
+  <script src="measure.js" defer></script>
+</body>
+</html>

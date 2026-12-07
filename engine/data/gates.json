@@ -1,0 +1,21 @@
+{
+  "_about": "Default thresholds for judge.html (stage 5). Every value here is editable on the page; 'Reset to defaults' restores these. Costs are compared with the control row in simulated_results.csv.",
+  "gate1": {
+    "min_spend": 100,
+    "min_days": 3,
+    "kill_below_ratio": 0.7,
+    "note": "KILL if the ad's hook rate (video: 3-second plays / impressions) or CTR (static: link clicks / impressions) is below this multiple of the account average for its format. The account average is impression-weighted across ads of that format that meet the minimums."
+  },
+  "gate2": {
+    "min_quotes": 15,
+    "pass_max": 1.1,
+    "iterate_max": 1.3,
+    "note": "Cost per completed quote vs the control. At or below pass_max: PASS. Above pass_max up to iterate_max: ITERATE. Above iterate_max: KILL."
+  },
+  "gate3": {
+    "min_applications": 30,
+    "scale_below": 1.0,
+    "iterate_max": 1.2,
+    "note": "Cost per application vs the control. Below scale_below: SCALE. From scale_below up to iterate_max: ITERATE. Above iterate_max: KILL."
+  }
+}

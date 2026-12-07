@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engine v0 · 2 Make</title>
+  <meta name="description" content="Engine v0, stage 2: each hypothesis becomes a brief, and each brief becomes a small set of tagged ad variants.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..600;1,9..144,500..600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="engine.css">
+</head>
+<body>
+  <a class="skip" href="#steps-h">Skip to what happens</a>
+
+  <!-- topbar -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brandmark" href="./">Engine v0</a>
+      <nav class="stage-nav" aria-label="Engine pages">
+        <a href="measure.html" class="explained"><span class="sn" aria-hidden="true">0</span><span class="visually-hidden">Stage 0: </span>Measure</a>
+        <a href="ideas.html"><span class="sn" aria-hidden="true">1</span><span class="visually-hidden">Stage 1: </span>Ideas</a>
+        <a href="make.html" class="explained" aria-current="page"><span class="sn" aria-hidden="true">2</span><span class="visually-hidden">Stage 2: </span>Make</a>
+        <a href="compliance.html"><span class="sn" aria-hidden="true">3</span><span class="visually-hidden">Stage 3: </span>Compliance</a>
+        <a href="launch.html"><span class="sn" aria-hidden="true">4</span><span class="visually-hidden">Stage 4: </span>Launch</a>
+        <a href="judge.html"><span class="sn" aria-hidden="true">5</span><span class="visually-hidden">Stage 5: </span>Judge</a>
+        <a href="scale.html"><span class="sn" aria-hidden="true">6</span><span class="visually-hidden">Stage 6: </span>Scale or kill</a>
+        <a href="learn.html"><span class="sn" aria-hidden="true">7</span><span class="visually-hidden">Stage 7: </span>Learn</a>
+        <a href="example.html" class="ex-link">One example</a>
+      </nav>
+      <a class="out-link" href="../">Ad Teardown &rarr;</a>
+    </div>
+  </header>
+  <!-- /topbar -->
+
+  <main>
+    <section class="page-head wrap">
+      <!-- stagehead -->
+      <p class="crumbs"><a href="./">&larr; All stages</a></p>
+      <p class="stage-tag explained"><span class="sn" aria-hidden="true">2</span>Stage 2 &middot; Make <span class="st">Explained</span></p>
+      <!-- /stagehead -->
+      <h1>From hypothesis to variants</h1>
+      <p class="lede">Each idea from stage 1 becomes a one-page brief, and each brief becomes a small set of ads that differ in one thing at a time, so the gates can tell what made the difference.</p>
+    </section>
+
+    <section class="wrap">
+      <div class="flow">
+        <div class="panel">
+          <h2>Goes in</h2>
+          <p>A hypothesis from <a href="ideas.html">stage 1</a>: who it's for, the angle, product, format and hook type, the evidence behind it, and any claims it needs.</p>
+        </div>
+        <div class="panel">
+          <h2>Comes out</h2>
+          <p>A set of tagged variants with draft copy, ready for the copy check in <a href="compliance.html">stage 3</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="steps-h">
+      <h2 id="steps-h">What happens</h2>
+      <ol class="steps">
+        <li><strong>Write the brief.</strong> The hypothesis fills in who the ad is for, the angle, product and format. The brief adds the worry the ad answers, the hook, the first frame, and which approved claims the copy may use.</li>
+        <li><strong>Plan the variants.</strong> Change one thing per variant, usually the hook or the first frame, and keep the post text, audience and landing page the same. Then a pass or fail points at that one change. A round stays small: for example 3 hooks × 2 first frames, 6 ads.</li>
+        <li><strong>Draft with AI, decide by hand.</strong> AI drafts hook lines and headlines from the brief and the hook-type list. A person picks, rewrites and checks every line against the brief. Nothing ships that a person hasn't read.</li>
+        <li><strong>Tag and name each variant.</strong> Every variant keeps the hypothesis's tags and gets a version number. Launch turns those into the ad's name, so results can be grouped by tag later without a lookup table.</li>
+      </ol>
+    </section>
+
+    <section class="wrap section" aria-labelledby="ex-h">
+      <h2 id="ex-h">Worked example</h2>
+      <p class="section-intro">The part of a brief the engine can fill in from stage 1, and the variant names Launch would use. The lines in italics are what a person writes at this stage.</p>
+      <div class="panel" id="example">
+        <label class="field" for="concept" style="max-width:420px">Idea
+          <select id="concept"></select>
+        </label>
+        <dl class="brief-sheet" id="brief"></dl>
+        <h3 style="margin:26px 0 0;font-size:18px">Variant plan</h3>
+        <p class="rank-key" style="margin:4px 0 0">3 hooks × 2 first frames. Same post text, audience and landing page in every variant.</p>
+        <ul class="variants" id="variants"></ul>
+        <p class="btn-row" style="font-size:14px;font-weight:600" id="ex-links"></p>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="why-h">
+      <h2 id="why-h">Why it isn't built here</h2>
+      <p class="section-intro">Making the ads needs design and video tools and a person with taste. The engine's part is the work around the creative: the brief, the variant plan and the names, which the worked example above shows.</p>
+    </section>
+
+    <!-- pager -->
+    <nav class="pager wrap" aria-label="Stages">
+      <a class="prev" href="ideas.html"><small>Previous stage</small><span class="p-name"><span class="sn" aria-hidden="true">1</span>Ideas</span></a>
+      <a class="up" href="./">All stages</a>
+      <a class="next" href="compliance.html"><small>Next stage</small><span class="p-name"><span class="sn" aria-hidden="true">3</span>Compliance</span></a>
+    </nav>
+    <!-- /pager -->
+  </main>
+
+  <footer class="footer wrap">
+    <p><strong>An independent portfolio project.</strong> Not affiliated with or endorsed by PolicyMe or any brand shown.</p>
+  </footer>
+
+  <script src="engine.js" defer></script>
+  <script src="make.js" defer></script>
+</body>
+</html>

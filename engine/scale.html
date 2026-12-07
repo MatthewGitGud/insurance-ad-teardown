@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engine v0 · 6 Scale or kill</title>
+  <meta name="description" content="Engine v0, stage 6: turn each test ad's verdict into an action: scale, rework, pause or wait. Simulated data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..600;1,9..144,500..600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="engine.css">
+</head>
+<body>
+  <a class="skip" href="#actions-h">Skip to the actions</a>
+
+  <!-- topbar -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brandmark" href="./">Engine v0</a>
+      <nav class="stage-nav" aria-label="Engine pages">
+        <a href="measure.html" class="explained"><span class="sn" aria-hidden="true">0</span><span class="visually-hidden">Stage 0: </span>Measure</a>
+        <a href="ideas.html"><span class="sn" aria-hidden="true">1</span><span class="visually-hidden">Stage 1: </span>Ideas</a>
+        <a href="make.html" class="explained"><span class="sn" aria-hidden="true">2</span><span class="visually-hidden">Stage 2: </span>Make</a>
+        <a href="compliance.html"><span class="sn" aria-hidden="true">3</span><span class="visually-hidden">Stage 3: </span>Compliance</a>
+        <a href="launch.html"><span class="sn" aria-hidden="true">4</span><span class="visually-hidden">Stage 4: </span>Launch</a>
+        <a href="judge.html"><span class="sn" aria-hidden="true">5</span><span class="visually-hidden">Stage 5: </span>Judge</a>
+        <a href="scale.html" aria-current="page"><span class="sn" aria-hidden="true">6</span><span class="visually-hidden">Stage 6: </span>Scale or kill</a>
+        <a href="learn.html"><span class="sn" aria-hidden="true">7</span><span class="visually-hidden">Stage 7: </span>Learn</a>
+        <a href="example.html" class="ex-link">One example</a>
+      </nav>
+      <a class="out-link" href="../">Ad Teardown &rarr;</a>
+    </div>
+  </header>
+  <!-- /topbar -->
+
+  <div class="sim-banner" role="note">
+    <div class="wrap"><strong>SIMULATED DATA</strong><span>The verdicts on this page come from made-up test data. None of it is PolicyMe performance.</span><span>Numbers were chosen so each verdict appears at least once. They don't predict which concept would win.</span></div>
+  </div>
+
+  <main>
+    <section class="page-head wrap">
+      <!-- stagehead -->
+      <p class="crumbs"><a href="./">&larr; All stages</a></p>
+      <p class="stage-tag"><span class="sn" aria-hidden="true">6</span>Stage 6 &middot; Scale or kill <span class="st">Built</span></p>
+      <!-- /stagehead -->
+      <h1>From verdict to action</h1>
+      <p class="lede">Stage 5 gives every test ad a verdict. This stage turns each verdict into an action, and records why, so stage 7 can count it. The ads listed under each action are this round's simulated tests, judged with the default thresholds.</p>
+      <p class="note" id="round"></p>
+    </section>
+
+    <section class="wrap" aria-labelledby="actions-h">
+      <h2 id="actions-h" class="visually-hidden">Actions by verdict</h2>
+      <div class="actions">
+        <article class="panel action" data-status="SCALE">
+          <h3><span class="status s-SCALE">SCALE</span> Give it more budget</h3>
+          <ul class="plain">
+            <li>Move the ad into the always-on campaign, next to the control.</li>
+            <li>Raise its budget in steps (for example 20% every few days) while its cost per application stays below the control's. Big jumps can send an ad set back into Meta's learning phase.</li>
+            <li>Brief 2 or 3 fresh variants of the same concept before this one wears out.</li>
+            <li>If it keeps beating the control for several weeks, it becomes the new control, and later tests are judged against it.</li>
+          </ul>
+        </article>
+        <article class="panel action" data-status="ITERATE">
+          <h3><span class="status s-ITERATE">ITERATE</span> Keep the idea, change the ad</h3>
+          <ul class="plain">
+            <li>Send it back to <a href="make.html">stage 2</a> as a new version with the same concept ID.</li>
+            <li>Where it stalled says what to change. At Gate 2, quotes cost too much: what the ad promises doesn't match what people find after the click, so fix the message or the landing page. At Gate 3, applications cost too much: it attracts people who quote but don't apply, so fix who it speaks to or the offer.</li>
+            <li>Give each idea a limit, for example two reworks, before it's killed.</li>
+          </ul>
+        </article>
+        <article class="panel action" data-status="KILL">
+          <h3><span class="status s-KILL">KILL</span> Pause it and record why</h3>
+          <ul class="plain">
+            <li>Pause the ad and log the gate, the numbers and the reason, so stage 7 can count it.</li>
+            <li>A kill at Gate 1 says the opening didn't stop people. It doesn't prove the idea is wrong, so the idea can come back with a new hook, written up as a new hypothesis.</li>
+            <li>Don't rerun the same ad hoping for a different result.</li>
+          </ul>
+        </article>
+        <article class="panel action" data-status="NEEDS MORE DATA">
+          <h3><span class="status s-NEEDS">NEEDS MORE DATA</span> Let it run</h3>
+          <ul class="plain">
+            <li>Keep it running until it reaches the gate's minimum spend, days, quotes or applications.</li>
+            <li>Cap the wait: if it hasn't reached the minimum after about twice the planned time or budget, judge it on what it has, or stop it.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="rank-key" style="margin-top:14px">The actions are proposed rules, not PolicyMe's. Thresholds come from <code>data/gates.json</code>; change them on the <a href="judge.html">Judge</a> page to see how verdicts move.</p>
+    </section>
+
+    <!-- pager -->
+    <nav class="pager wrap" aria-label="Stages">
+      <a class="prev" href="judge.html"><small>Previous stage</small><span class="p-name"><span class="sn" aria-hidden="true">5</span>Judge</span></a>
+      <a class="up" href="./">All stages</a>
+      <a class="next" href="learn.html"><small>Next stage</small><span class="p-name"><span class="sn" aria-hidden="true">7</span>Learn</span></a>
+    </nav>
+    <!-- /pager -->
+  </main>
+
+  <footer class="footer wrap">
+    <p><strong>An independent portfolio project.</strong> Not affiliated with or endorsed by PolicyMe or any brand shown.</p>
+    <p>Performance data on this page is simulated.</p>
+  </footer>
+
+  <script src="engine.js" defer></script>
+  <script src="scale.js" defer></script>
+</body>
+</html>

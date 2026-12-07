@@ -1,0 +1,316 @@
+{
+  "_about": "Test backlog for Engine v0. Evidence cites ads by Meta library_id. Creative details come from the Nov 15, 2026 competitor scan (149 tagged ads; the teardown's ../data/ads.json). Ranks come from the Dec 6, 2026 captures in rank_sources: an ad's position on its own brand's Ad Library page, sorted by impressions (1 = most). Ranks compare ads only within the same brand; never compare them across brands. They are relative and are not results: the Ad Library shows no spend or outcomes. In evidence, each ad has a brand and that brand's impression_rank (null = not in that brand's Dec 6 capture). The control's ranks and running_evidence ranks are PolicyMe ranks. Competitor ads are evidence for gap hypotheses only. Both scores are counted with the rules in scoring. The judgment call is how each cited ad is marked: match same (runs the idea), close (same product, different message) or related (same pitch, another product or audience). origin is inside_out (drafted from PolicyMe's own ads and products, then checked against its 90 live ads; source says which) or outside_in (found by comparing PolicyMe's live ads with competitors'). Nothing here is a result.",
+  "rank_sources": {
+    "PolicyMe": "data/policyme_adlibrary_2026-12-06.json (all 90 active ads)",
+    "Dundas Life": "data/competitor_adlibrary_2026-12-06.json (12 active ads)",
+    "PolicyAdvisor": "data/competitor_adlibrary_2026-12-06.json (12 active ads)",
+    "Canada Life": "data/competitor_adlibrary_2026-12-06.json (partial: the top 162 of ~610 active ads, page sorted by impressions high to low; the page mixes life, health, group benefits and investments)"
+  },
+  "rank_label": "rank by impressions (relative, not results)",
+  "control": {
+    "name": "Couples-discount concept",
+    "id": "policyme-01",
+    "library_id": "1531374255336246",
+    "impression_rank": 1,
+    "start": "2026-08-06",
+    "description": "Post text opens 'Couples save 10% on their first year of life insurance. Get your quote in 30 seconds!' The same text runs on 25 active ads (22 PolicyMe, 3 creator partnership), launched in waves from Aug 6 to Nov 23, 2026. This ad ranks 1 by impressions and is one of 7 couples ads from Aug 6, the oldest PolicyMe ads still active.",
+    "persona": "couples",
+    "angle": "offer_discount",
+    "hook_type": "direct_offer",
+    "offer": "couples_10_first_year",
+    "format": "static",
+    "product": ["term_life"],
+    "claims_used": ["couples-10-first-year"],
+    "creative_note": "This ad's image (Nov 15 screenshot) is a $100k price table against Sun Life, Canada Life and BMO under 'Same Coverage, Less Cost!'. The concept is defined by the post text. The other 24 ads pair it with different creatives: of the 18 others tagged on Nov 15, only 1 leads its creative with the discount itself.",
+    "scaling_evidence": [
+      {"library_id": "4902816779963733", "impression_rank": 4, "start": "2026-11-24", "text": "A reworded hook, 'Couples get 10% off on their first year', launched Nov 24 and ranked 4 by Dec 6. This suggests PolicyMe already scales fresh variants of the couples concept."}
+    ],
+    "concept_ads": [
+      {"library_id": "1531374255336246", "impression_rank": 1, "start": "2026-08-06"},
+      {"library_id": "29089788403991789", "impression_rank": 2, "start": "2026-10-30"},
+      {"library_id": "1513538963952076", "impression_rank": 10, "start": "2026-11-23"},
+      {"library_id": "4009605149175190", "impression_rank": 11, "start": "2026-11-12"},
+      {"library_id": "2721189304945831", "impression_rank": 13, "start": "2026-10-28"},
+      {"library_id": "2519037818558792", "impression_rank": 14, "start": "2026-08-06"},
+      {"library_id": "1116153697501552", "impression_rank": 15, "start": "2026-08-06"},
+      {"library_id": "1114182761201004", "impression_rank": 16, "start": "2026-11-06"},
+      {"library_id": "1781194729631383", "impression_rank": 17, "start": "2026-11-20"},
+      {"library_id": "1443286527626773", "impression_rank": 19, "start": "2026-08-06"},
+      {"library_id": "1140345085348684", "impression_rank": 24, "start": "2026-10-30"},
+      {"library_id": "1101871968991027", "impression_rank": 25, "start": "2026-09-25"},
+      {"library_id": "1320423329877516", "impression_rank": 28, "start": "2026-08-06"},
+      {"library_id": "3444358569058123", "impression_rank": 31, "start": "2026-10-30"},
+      {"library_id": "1082444664628976", "impression_rank": 33, "start": "2026-10-30"},
+      {"library_id": "1472837634790601", "impression_rank": 34, "start": "2026-11-06"},
+      {"library_id": "1661697942013913", "impression_rank": 35, "start": "2026-10-30"},
+      {"library_id": "1494896192486457", "impression_rank": 37, "start": "2026-11-20"},
+      {"library_id": "1585091766634843", "impression_rank": 38, "start": "2026-10-28"},
+      {"library_id": "1431547709104098", "impression_rank": 39, "start": "2026-10-28"},
+      {"library_id": "4238571766286743", "impression_rank": 40, "start": "2026-08-06"},
+      {"library_id": "1479962207281089", "impression_rank": 41, "start": "2026-10-28"},
+      {"library_id": "1853333765680469", "impression_rank": 44, "start": "2026-10-28"},
+      {"library_id": "1740254897172151", "impression_rank": 45, "start": "2026-08-06"},
+      {"library_id": "1134696119146245", "impression_rank": 48, "start": "2026-11-12"}
+    ]
+  },
+  "scoring": {
+    "evidence_strength": {
+      "about": "Counted, not judged. Start at 1 and add 1 for each check passed by a live ad that runs the idea itself (match: same), so the most is 5. Ads marked match: close (same product, different message) or match: related (same pitch, another product or audience) are shown for context and don't count. Days, copies and ranks are read from the capture files below, not from the notes in this file.",
+      "captured": "2026-12-06",
+      "captures": ["data/policyme_adlibrary_2026-12-06.json", "data/competitor_adlibrary_2026-12-06.json"],
+      "checks": [
+        {"id": "live", "label": "Live on Dec 6", "rule": "An ad that runs this idea is in a Dec 6 capture."},
+        {"id": "long_run", "label": "Running 60+ days", "min_days": 60, "rule": "One of those ads started 60 or more days before the capture."},
+        {"id": "copied", "label": "Same post text on 5+ live ads", "min_copies": 5, "rule": "Its brand runs that ad's exact post text on 5 or more live ads. Meta folds identical ads into one card, so this undercounts."},
+        {"id": "top_rank", "label": "Near the top of its brand's page", "max_rank": 10, "max_share": 0.25, "rule": "One of those ads ranks in the top 10 by impressions on its own brand's page and in that page's top quarter, so a brand with 12 ads doesn't pass by default."}
+      ]
+    },
+    "novelty": {
+      "about": "Counted from the same ad marks: who already runs the idea. The lowest level that applies wins. PolicyMe's capture holds all its live ads, so PolicyMe levels count live ads only. Competitor captures are partial, so any cited competitor ad counts.",
+      "levels": [
+        {"score": 1, "label": "PolicyMe runs it", "rule": "A live PolicyMe ad runs this idea (match: same)."},
+        {"score": 2, "label": "PolicyMe runs a close version", "rule": "A live PolicyMe ad runs a close version: same product, different message or format (match: close)."},
+        {"score": 3, "label": "PolicyMe runs the pitch elsewhere", "rule": "A live PolicyMe ad runs the same pitch for another product or audience (match: related)."},
+        {"score": 4, "label": "Only competitors run it", "rule": "A competitor ad runs this idea (match: same), and no PolicyMe ad runs it or a version of it."},
+        {"score": 5, "label": "No brand runs it", "rule": "No ad in the captures runs this idea or a version of it."}
+      ]
+    }
+  },
+  "hypotheses": [
+    {
+      "id": "A",
+      "source": "the control's message",
+      "origin": "inside_out",
+      "name": "Couples-discount message, aimed at new parents",
+      "statement": "For new parents, the couples-discount message will beat our control because a new baby gives couples a fresh reason to buy, and PolicyMe already pairs this post text with new-parent creatives.",
+      "persona": "new_parents",
+      "angle": "offer_discount",
+      "product": ["term_life"],
+      "hook_type": "callout",
+      "format": "static",
+      "already_running": true,
+      "running_evidence": [
+        {"library_id": "2721189304945831", "match": "same", "impression_rank": 13, "start": "2026-10-28", "text": "New-parent creator video ('Watch this if you have a newborn') with the couples-discount post text."},
+        {"library_id": "1431547709104098", "match": "same", "impression_rank": 39, "start": "2026-10-28", "text": "New-parent video ('New baby checklist 2026') with the couples-discount post text."},
+        {"library_id": "1479962207281089", "match": "same", "impression_rank": 41, "start": "2026-10-28", "text": "Same newborn-checklist creator video, second version."}
+      ],
+      "evidence": [
+        {"text": "All three running new-parent versions are creator videos. None is a static.", "ads": []},
+        {"text": "Four '$700K for $30/mo' new-parent videos active on Nov 15 were no longer active on Dec 6. Absent doesn't mean they failed.", "ads": [{"library_id": "1106114302242498", "match": "same", "brand": "PolicyMe", "impression_rank": null}, {"library_id": "1852509925883900", "match": "same", "brand": "PolicyMe", "impression_rank": null}, {"library_id": "1468869971868921", "match": "same", "brand": "PolicyMe", "impression_rank": null}, {"library_id": "1280773337589234", "match": "same", "brand": "PolicyMe", "impression_rank": null}]}
+      ],
+      "claims_used": ["couples-10-first-year"],
+      "new_claims": [],
+      "flags": [
+        "Already running. A static version for new parents is the only untested part.",
+        "Uses the couples claim, whose conditions differ between sources."
+      ]
+    },
+    {
+      "id": "B",
+      "source": "June 2026 unified journey launch",
+      "origin": "inside_out",
+      "name": "One application: life and critical illness decided together",
+      "statement": "For couples buying term life, one application that decides life and critical illness together will beat our control because no active PolicyMe ad sells critical illness, and PolicyMe already scales 'one application' messages for other products.",
+      "persona": "couples",
+      "angle": "speed_convenience",
+      "product": ["term_life", "critical_illness"],
+      "hook_type": "question",
+      "format": "video_talking_head",
+      "source_urls": ["https://www.businesswire.com/news/home/20260616349374/en/PolicyMe-Launches-Canadas-First-Unified-Life-Insurance-Journey"],
+      "already_running": false,
+      "running_evidence": [],
+      "evidence": [
+        {"text": "PolicyMe launched a unified life insurance journey in June 2026 (BusinessWire release, June 16, 2026).", "ads": []},
+        {"text": "0 of 90 active PolicyMe ads (Dec 6) mention critical illness.", "ads": []},
+        {"text": "PolicyMe scales 'one application' messages elsewhere: 'Apply once, see options from multiple trusted insurers' for auto (11 ads, best PolicyMe rank 5, since Aug 11) and 'one policy for your whole household' for health & dental (16 ads, best PolicyMe rank 36, since Nov 23).", "ads": [{"library_id": "1751892552693079", "match": "related", "brand": "PolicyMe", "impression_rank": 5}, {"library_id": "2127035694685042", "match": "related", "brand": "PolicyMe", "impression_rank": 36}]},
+        {"text": "PolicyMe's 'How it works' page offers critical illness as an add-on at the contract step, and one version of the couples discount requires both partners to be underwritten for term life and critical illness at the same time.", "ads": []}
+      ],
+      "claims_used": [],
+      "new_claims": [],
+      "flags": [
+        "BusinessWire blocks automated access, so the release text wasn't machine-checked. Confirm it covers life and critical illness in one application before relying on it.",
+        "The release title calls it 'Canada's first'. That's PolicyMe's claim and isn't in claims.json, so ads shouldn't repeat it.",
+        "Related to gap G (critical illness on its own). A win for G would strengthen B."
+      ]
+    },
+    {
+      "id": "C",
+      "source": "proof format no PolicyMe ad uses",
+      "origin": "inside_out",
+      "name": "Real customer on camera: why they switched",
+      "statement": "For couples comparing quotes, a real PolicyMe customer explaining on camera why they switched will beat our control because no brand in the sample leads with social proof, PolicyMe puts its review rating in almost every post text, and Canada Life is scaling first-person creator stories about buying term life.",
+      "persona": "couples",
+      "angle": "social_proof",
+      "product": ["term_life"],
+      "hook_type": "testimonial",
+      "format": "video_ugc",
+      "already_running": false,
+      "running_evidence": [],
+      "evidence": [
+        {"text": "0 of 149 ads led with social proof on Nov 15. 98 of 99 PolicyMe ads then cited their review rating in the post text, below the hook.", "ads": []},
+        {"text": "No active PolicyMe ad on Dec 6 mentions switching or a customer story. PolicyMe's named partners are creators.", "ads": []},
+        {"text": "Canada Life launched 12 term-life creator ads on Nov 9, with 4 creators telling their own story, for example '@chelseaspursuit planned on life insurance \"later.\" Got it at 31.' The best two rank 5 and 11 on Canada Life's page. They are paid creators (#Ad), not customers, and none mentions switching.", "ads": [{"library_id": "1606011117368957", "match": "same", "brand": "Canada Life", "impression_rank": 5}, {"library_id": "1178011887897102", "match": "same", "brand": "Canada Life", "impression_rank": 11}, {"library_id": "1143155634775577", "match": "same", "brand": "Canada Life", "impression_rank": 74}]}
+      ],
+      "claims_used": [],
+      "new_claims": [],
+      "flags": [
+        "Check with compliance: replacing an existing life policy can trigger replacement-disclosure rules, so 'switched' may need care.",
+        "PolicyMe's Dec 6 ads quote 5 different review lines (for example 1,000+ at 4.8/5 and 1,500+ at 4.85/5). The rating needs one approved version too.",
+        "Needs a real customer with written consent."
+      ]
+    },
+    {
+      "id": "D",
+      "source": "PolicyMe's own counter-positioning content",
+      "origin": "inside_out",
+      "name": "You probably don't need whole life",
+      "statement": "For people who've been pitched whole life, 'you probably don't need whole life' will beat our control because PolicyMe's term-vs-permanent skit is already its third-ranked ad by impressions.",
+      "persona": "general",
+      "angle": "myth_busting",
+      "product": ["term_life"],
+      "hook_type": "challenge",
+      "format": "video_ugc",
+      "already_running": true,
+      "running_evidence": [
+        {"library_id": "1659945862147497", "match": "same", "impression_rank": 3, "start": "2026-10-30", "text": "Term-vs-permanent skit ('Mortgage, kids, big plans?'). Four more ads launched Nov 15-16 share its post text; their creatives weren't captured."},
+        {"library_id": "1114182761201004", "match": "same", "impression_rank": 16, "start": "2026-11-06", "text": "'TERM VS PERM' creator video, with the couples-discount post text."},
+        {"library_id": "1472837634790601", "match": "same", "impression_rank": 34, "start": "2026-11-06", "text": "Same creator and title, different script."}
+      ],
+      "evidence": [
+        {"text": "The three whole-life skits ('Let's look at the math', started Oct 23) active on Nov 15 were no longer active on Dec 6.", "ads": [{"library_id": "984380044708520", "match": "same", "brand": "PolicyMe", "impression_rank": null}, {"library_id": "1697151248698661", "match": "same", "brand": "PolicyMe", "impression_rank": null}, {"library_id": "1468723651818656", "match": "same", "brand": "PolicyMe", "impression_rank": null}]}
+      ],
+      "claims_used": [],
+      "new_claims": [],
+      "flags": [
+        "Already running, and its real counterpart ranks 3. The simulated KILL at Gate 1 is scripted to demo the gate; PolicyMe has the real numbers."
+      ]
+    },
+    {
+      "id": "E",
+      "source": "borrowed from PolicyMe's health & dental ads",
+      "origin": "inside_out",
+      "name": "Work life insurance ends with the job",
+      "statement": "For employees who count on life insurance through work, 'life insurance through work usually ends when the job does' will beat our control because PolicyMe is scaling the work-benefits angle in health & dental and already tells term-life prospects that work coverage falls short.",
+      "persona": "general",
+      "angle": "coverage_gap",
+      "product": ["term_life"],
+      "hook_type": "challenge",
+      "format": "static",
+      "draft_copy": "Life insurance through work usually ends when the job does.",
+      "already_running": true,
+      "running_evidence": [
+        {"library_id": "4009605149175190", "match": "close", "impression_rank": 11, "start": "2026-11-12", "text": "Term-life talking-head video. Frames checked Dec 6: it asks whether your work life insurance has you covered, then says it's usually not enough for most families. Carries the couples-discount post text."},
+        {"library_id": "1134696119146245", "match": "close", "impression_rank": 48, "start": "2026-11-12", "text": "Same opening as rank 11."},
+        {"library_id": "1700577044863131", "match": "related", "impression_rank": 23, "start": "2026-11-25", "text": "Health & dental: 'Retired and missing the benefits you had at work?' (2 ads, ranks 23 and 32)."},
+        {"library_id": "2127035694685042", "match": "related", "impression_rank": 36, "start": "2026-11-23", "text": "Health & dental: 'No employer plan, or yours doesn't cover the family?' (16 ads, ranks 36-90)."},
+        {"library_id": "1825818955325018", "match": "related", "impression_rank": 42, "start": "2026-11-23", "text": "Health & dental: 'If your work benefits end when you retire, your coverage doesn't have to.' (12 ads, ranks 42-84)."}
+      ],
+      "evidence": [
+        {"text": "The angle runs for term life, but PolicyMe's version argues the amount is too low. E's reason, that coverage ends when the job ends, isn't in any active ad.", "ads": []}
+      ],
+      "claims_used": [],
+      "new_claims": ["Life insurance through work usually ends when the job does. Not in claims.json, so it needs a source and approval before use."],
+      "flags": [
+        "Uses a NEW claim. The compliance checker should flag it.",
+        "Already running in a close form (rank 11). The simulated KILL at Gate 2 is scripted to demo the gate.",
+        "Persona is people with group life coverage. That isn't in the audience list, so it's tagged general."
+      ]
+    },
+    {
+      "id": "F",
+      "origin": "outside_in",
+      "name": "Guaranteed issue life for 50+ and previously declined",
+      "statement": "For Canadians 50+ or previously declined, guaranteed issue life insurance will beat our control because Dundas Life is testing exactly this audience with 12 ads launched in the last five weeks, and PolicyMe sells guaranteed issue life but runs no active ads for it.",
+      "persona": "seniors",
+      "angle": "no_medical_exam",
+      "product": ["guaranteed_issue_life"],
+      "hook_type": "callout",
+      "format": "static",
+      "compliance_sensitive": "health-condition wording",
+      "already_running": false,
+      "running_evidence": [],
+      "evidence": [
+        {"text": "Dundas Life's 12 active ads (launched Nov 2 to Dec 1) all target this audience. Ten repeat 'Been turned down for life insurance before?' and name diabetes, COPD, a heart condition or a past stroke. The others call out seniors' funeral costs and whole life for ages 50 to 80.", "ads": [{"library_id": "2380856409385476", "match": "same", "brand": "Dundas Life", "impression_rank": 1}, {"library_id": "1839184160552236", "match": "same", "brand": "Dundas Life", "impression_rank": 2}, {"library_id": "2155436295069800", "match": "same", "brand": "Dundas Life", "impression_rank": 5}]},
+        {"text": "Dundas sells whole life with 'a few health questions' ($5,000 to $25,000), which is simplified issue, not guaranteed issue. PolicyMe's guaranteed issue life asks no health questions, covers $5,000 to $100,000 up to age 70 ($50,000 at 71+), and has a 2-year waiting period on non-accidental death (policyme.com/guaranteed-issue-life-insurance, checked Dec 6).", "ads": []},
+        {"text": "0 of 90 active PolicyMe ads (Dec 6) mention guaranteed issue, seniors, being declined or final expenses. PolicyMe's homepage does promote guaranteed coverage.", "ads": []}
+      ],
+      "claims_used": [],
+      "new_claims": ["Any guaranteed-issue claim (acceptance, ages, amounts). None is in claims.json yet."],
+      "flags": [
+        "Compliance-sensitive: health-condition wording.",
+        "'guaranteed' is a risk word, so every version of this ad will be flagged until a guaranteed-issue claim is approved.",
+        "The 2-year waiting period needs to be disclosed wherever acceptance is promised.",
+        "Check Meta's ad policies before naming conditions the way Dundas does: they restrict copy that implies a viewer's health.",
+        "Under the financial-products special ad category, age targeting is limited, so the creative has to find the 50+ audience.",
+        "Different product from the term life control. Benchmark it on its own."
+      ]
+    },
+    {
+      "id": "G",
+      "origin": "outside_in",
+      "name": "Critical illness on its own",
+      "statement": "For working adults, critical illness as a standalone message (what pays if you get sick, not die) will beat our control because PolicyMe sells critical illness on its own but runs no critical-illness ads, while Canada Life's critical-illness static is its fourth-ranked ad.",
+      "persona": "general",
+      "angle": "risk_protection",
+      "product": ["critical_illness"],
+      "hook_type": "question",
+      "format": "static",
+      "already_running": false,
+      "drafts_note": "The worry, hooks, frames and copy are drafts for review (Dec 7, 2026). Not a live ad.",
+      "worry": "My life insurance only pays if I die. What happens to us if I get seriously ill instead?",
+      "draft_hooks": ["Life insurance pays if you die. What pays if you get sick?", "Got life insurance? What happens if you get sick instead?", "What is critical illness insurance, and do you need it?"],
+      "draft_frames": ["The hook set large on a plain sage background with the PolicyMe logo. No photos of hospitals or illness.", "A two-column card: 'Life insurance: pays if you die' beside 'Critical illness insurance: pays if you're diagnosed with a covered condition'."],
+      "draft_copy": "Life insurance pays if you die. Critical illness insurance pays out if you're diagnosed with a covered condition, and you can buy it on its own. Coverage from $10,000 to $1M, for 44 conditions.",
+      "running_evidence": [],
+      "evidence": [
+        {"text": "Canada Life's critical-illness static ('One in three Canadians will face a serious illness'), running since May 28, ranks 4 and 10 on Canada Life's page. On Nov 15 the two versions were duplicated across 9 and 8 ad IDs. Two newer critical-illness ads (Nov 11) rank 122 and 127.", "ads": [{"library_id": "1037206705308955", "match": "same", "brand": "Canada Life", "impression_rank": 4}, {"library_id": "1327733109288768", "match": "same", "brand": "Canada Life", "impression_rank": 10}, {"library_id": "1398144248998250", "match": "same", "brand": "Canada Life", "impression_rank": 127}]},
+        {"text": "A second audience: Canada Life sells 'If you can't work, what happens next?' protection to the self-employed (ranks 3, 13 and 14 on its page), and leads all 12 of its self-employed ads (Nov 15) with risk protection.", "ads": [{"library_id": "1384824730137929", "match": "related", "brand": "Canada Life", "impression_rank": 3}, {"library_id": "4604752269800318", "match": "related", "brand": "Canada Life", "impression_rank": 13}, {"library_id": "2012747562718319", "match": "related", "brand": "Canada Life", "impression_rank": 14}]},
+        {"text": "PolicyMe's critical illness page says it can be bought on its own: $10,000 to $1M, 44 conditions (checked Dec 6). 0 of 90 active PolicyMe ads mention critical illness.", "ads": []}
+      ],
+      "claims_used": [],
+      "new_claims": ["Product facts from PolicyMe's critical illness page (checked Dec 6, 2026): sold on its own, pays out on diagnosis of a covered condition, $10,000 to $1M of coverage, 44 conditions. None is in claims.json yet, so each needs approved wording before use."],
+      "flags": [
+        "'One in three Canadians' is Canada Life's stat. Any stat PolicyMe uses needs its own source and approval.",
+        "Canada Life's self-employed ads sell income replacement (disability). PolicyMe's critical illness pays on diagnosis, so the copy must not imply income replacement.",
+        "Canada Life's capture is partial (162 of ~610 ads) and mixes product lines. Its ranks compare only within Canada Life.",
+        "This merges the earlier self-employed hypothesis, which is now a second audience here."
+      ]
+    },
+    {
+      "id": "H",
+      "origin": "outside_in",
+      "name": "In-language family protection (Hinglish, Chinese)",
+      "statement": "For Hindi- and Chinese-speaking families, the control's message in their language will beat our English control because Canada Life launched in-language ads in October 2026 and none of PolicyMe's 90 active ads run in a language other than English.",
+      "persona": "general",
+      "language": ["hi-en", "zh-Hant", "zh-Hans"],
+      "angle": "family_protection",
+      "product": ["term_life"],
+      "hook_type": "emotional_statement",
+      "format": "static",
+      "already_running": false,
+      "running_evidence": [],
+      "evidence": [
+        {"text": "Canada Life ran 4 in-language ads on Nov 15 (2 Hinglish, 1 Traditional Chinese, 1 Simplified Chinese), started Oct 5, 1-2 ad IDs each. Their videos were tagged from post text only. None is in the partial Dec 6 capture, so their current status is unknown.", "ads": [{"library_id": "1390703833213788", "match": "same", "brand": "Canada Life", "impression_rank": null}, {"library_id": "1132104119257259", "match": "same", "brand": "Canada Life", "impression_rank": null}, {"library_id": "3691263174382372", "match": "same", "brand": "Canada Life", "impression_rank": null}, {"library_id": "2936193453416080", "match": "same", "brand": "Canada Life", "impression_rank": null}]},
+        {"text": "0 of 90 active PolicyMe ads (Dec 6) are in a language other than English.", "ads": []}
+      ],
+      "claims_used": [],
+      "new_claims": [],
+      "flags": [
+        "Needs native-speaker creative, translated fine print, and each claim approved in each language."
+      ]
+    }
+  ],
+  "closed_gaps": [
+    {
+      "name": "When work coverage ends (retirees and job leavers)",
+      "flagged": "2026-11-15",
+      "closed": "2026-12-06",
+      "text": "The Nov 15 competitor scan flagged this as a gap. By Dec 6 PolicyMe was running it in health & dental: 14 ads launched Nov 23-25.",
+      "running_evidence": [
+        {"library_id": "1700577044863131", "impression_rank": 23, "start": "2026-11-25"},
+        {"library_id": "2498730203991724", "impression_rank": 32, "start": "2026-11-25"},
+        {"library_id": "1825818955325018", "impression_rank": 42, "start": "2026-11-23"}
+      ]
+    }
+  ]
+}

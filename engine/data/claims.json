@@ -1,0 +1,94 @@
+{
+  "_about": "Approved-claims library for Engine v0. Built from public PolicyMe and third-party pages, not from PolicyMe's internal legal approvals. match_patterns are case-insensitive regexes the compliance checker uses to spot each claim (or a variant of it) in ad copy. source_check records what the source pages said when they were checked.",
+  "new_claim_signals": {
+    "_about": "How the checker spots a claim that isn't in the library. A sentence that matches a signal but no approved claim's match_patterns is flagged NEW CLAIM.",
+    "signals": [
+      {"pattern": "\\d+(\\.\\d+)?\\s?%", "why": "A percentage"},
+      {"pattern": "\\$\\s?\\d", "why": "A dollar amount"},
+      {"pattern": "\\b(usually|typically|generally|most|always|never|every)\\b", "why": "A generalization stated as fact"},
+      {"pattern": "\\b(lower|less|cheaper|more|higher|faster)\\s+than\\b", "why": "A comparison"},
+      {"pattern": "\\b(rises?|increases?|ends|expires?)\\b", "why": "A statement about how coverage or prices behave"}
+    ]
+  },
+  "claims": [
+    {
+      "id": "price-23-below-avg",
+      "approved_wording": "Term life quotes up to 23% below the industry average",
+      "product": "term_life",
+      "source_urls": ["https://www.policyme.com/blog/policyme-life-insurance-review"],
+      "conditions": [],
+      "required_fine_print": "Depending on your application details, actual pricing and savings may vary.",
+      "review_date": "2027-03-01",
+      "banned_variants": ["23% cheaper", "save 23%", "always 23% less", "23% below every insurer", "lowest price in Canada"],
+      "note": "Price claim wording differs across sources. Needs one approved version before use in ads.",
+      "match_patterns": ["\\b23\\s?%"],
+      "source_check": {
+        "checked": "2026-12-06",
+        "page_updated": "2026-12-03",
+        "findings": "Page says rates 'as low as 23% below the industry average', not 'quotes up to'. Comparison basis on the page: a female non-smoker aged 30-44 with $600,000 coverage. The same page also shows 6% and 4% figures for other comparisons."
+      }
+    },
+    {
+      "id": "price-10-lower-comparable",
+      "approved_wording": "Premiums up to 10% lower than comparable policies",
+      "product": "term_life",
+      "source_urls": ["https://www.policyme.com/fr/blogue/is-policyme-insurance-legit"],
+      "conditions": [],
+      "required_fine_print": "Depending on your application details, actual pricing and savings may vary.",
+      "review_date": "2027-03-01",
+      "banned_variants": ["10% cheaper than everyone", "save 10% on every policy", "always 10% lower", "lowest premiums"],
+      "note": "Price claim wording differs across sources. Needs one approved version before use in ads.",
+      "match_patterns": ["\\b10\\s?%\\s+(lower|less|cheaper|below)\\b"],
+      "source_check": {
+        "checked": "2026-12-06",
+        "page_updated": "2026-04-15",
+        "findings": "The URL is the French section, but the article body is in English. The claim sat in a part of the page the checker could only see summarized, so it is unverified: re-check by hand. Product isn't stated next to the claim; term_life is assumed."
+      }
+    },
+    {
+      "id": "child-coverage-10k",
+      "approved_wording": "$10,000 in free child coverage, included in every life insurance plan",
+      "product": "term_life",
+      "source_urls": ["https://www.policyme.com/life-insurance/how-policyme-makes-life-insurance-easier-page"],
+      "conditions": [],
+      "required_fine_print": "Coverage may not always be available. Your insurance policy prevails over general information.",
+      "review_date": "2027-03-01",
+      "banned_variants": ["free life insurance for your kids", "free coverage for every child, guaranteed", "free insurance", "$10,000 free, no strings"],
+      "note": "",
+      "match_patterns": ["\\$?10,?000[^.!?]{0,40}child", "child[^.!?]{0,40}\\$?10,?000", "\\$10k[^.!?]{0,40}child"],
+      "source_check": {
+        "checked": "2026-12-06",
+        "page_updated": "2026-12-03",
+        "findings": "The perk list says '$10,000 in free Child Coverage'. The 'every life insurance plan' wording and both fine-print lines were in the summarized part of the page: re-check by hand."
+      }
+    },
+    {
+      "id": "couples-10-first-year",
+      "approved_wording": "Couples save 10% on their first year",
+      "product": "term_life",
+      "source_urls": [
+        "https://www.policyme.com/life-insurance/how-policyme-makes-life-insurance-easier-page",
+        "https://www.policyme.com/how-policyme-works"
+      ],
+      "conditions": [
+        {"condition": "Partners apply together.", "source_url": "https://www.policyme.com/life-insurance/how-policyme-makes-life-insurance-easier-page"},
+        {"condition": "Both partners are underwritten for term life AND critical illness at the same time.", "source_url": "https://www.policyme.com/how-policyme-works"}
+      ],
+      "required_fine_print": "Your rate may vary based on your age, health, coverage amount, and term length. Applications are subject to underwriting approval.",
+      "fine_print_source": "Post text of ad 1531374255336246 (the control), Dec 6 capture.",
+      "review_date": "2027-03-01",
+      "banned_variants": ["save 10% every year", "10% off for life", "couples always save 10%", "10% off any policy"],
+      "note": "Conditions differ between sources. Needs one approved version with conditions before use in ads.",
+      "used_by": [
+        {"role": "control", "concept": "Couples-discount concept", "library_id": "1531374255336246", "impression_rank": 1, "live_wording": "Couples save 10% on their first year of life insurance", "text": "The control. The same post text runs on 25 active PolicyMe ads (Dec 6)."},
+        {"role": "variant", "library_id": "4902816779963733", "impression_rank": 4, "live_wording": "Couples get 10% off on their first year", "text": "Reworded variant launched Nov 24."}
+      ],
+      "match_patterns": ["(couple|partner)[^.!?]{0,60}\\b10\\s?%", "\\b10\\s?%[^.!?]{0,60}(couple|partner)"],
+      "source_check": {
+        "checked": "2026-12-06",
+        "page_updated": "2026-12-03 (first source); none shown (second source)",
+        "findings": "First source: '10% off for couples in the first year' and 'Add your partner (And save 10% off your first year's premiums)'. Second source has both conditions on the same page: step 2 says apply with your partner; step 3 says both must be underwritten for term life and critical illness at the same time."
+      }
+    }
+  ]
+}
